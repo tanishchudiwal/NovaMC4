@@ -286,4 +286,6 @@ const mr: Strings = {
 
 export const strings = { mr, hi, en };
 export type Lang = keyof typeof strings;
-export const path = (lang: Lang) => (lang === 'en' ? '/' : `/${lang}/`);
+// Site root: '/' locally, '/NovaMC4/' on the GitHub Pages demo (set by BASE_PATH at build time).
+const root = (import.meta.env?.BASE_URL ?? '/').replace(/\/?$/, '/');
+export const path = (lang: Lang) => (lang === 'en' ? root : `${root}${lang}/`);

@@ -29,7 +29,7 @@ const phone = tel(business.people[0].phone);
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
     <meta name="theme-color" content="#c3d1f8" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${path("en")}favicon.svg`} type="image/svg+xml" />
     <Font cssVariable="--font-poppins" preload={[{ subset: 'latin', weight: 700 }, ...(lang === 'en' ? [] : [{ subset: 'devanagari', weight: 700 }])]} />
   </head>
   <body>
