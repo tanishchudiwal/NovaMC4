@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+
+# Owner's source material: stays on this computer, never pushed (the repo is public)
+assets/Test Report.pdf
+assets/contact.txt
+assets/WhatsApp Image *
+assets/*.zip
+assets/photos/

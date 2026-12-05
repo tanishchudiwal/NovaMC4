@@ -1,0 +1,14 @@
+{
+  "name": "kailas-impex-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test src/enquiry.test.ts"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

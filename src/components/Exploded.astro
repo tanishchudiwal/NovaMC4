@@ -1,0 +1,108 @@
+---
+import cap from '../images/parts/cap.webp';
+import claw from '../images/parts/claw.webp';
+import rubber from '../images/parts/rubber.webp';
+import pin from '../images/parts/pin.webp';
+import bodyClips from '../images/parts/body-clips.webp';
+import bodySleeve from '../images/parts/body-sleeve.webp';
+
+interface Props { alt: string; labels: { cap: string; claw: string; rubber: string; seal: string; pin: string; body: string } }
+const { alt, labels } = Astro.props;
+const img = (i: ImageMetadata, cls: string) => ({ src: i.src, width: i.width, height: i.height, class: `p ${cls}`, alt: '', loading: 'lazy' as const, decoding: 'async' as const, fetchpriority: 'low' as const });
+---
+
+<div class="view" data-step="1" role="img" aria-label={alt}>
+  <div class="world">
+    <i class="cable a"></i>
+    <img {...img(pin, 'pin')} />
+    <img {...img(rubber, 'rubber')} />
+    <img {...img(claw, 'claw')} />
+    <img {...img(bodyClips, 'body')} />
+    <img {...img(cap, 'cap')} />
+    <div class="other">
+      <i class="cable b"></i>
+      <img {...img(bodySleeve, 'body2')} />
+      <img {...img(cap, 'cap2')} />
+    </div>
+    <span class="lbl above l-cap">{labels.cap}</span>
+    <span class="lbl below l-claw">{labels.claw}</span>
+    <span class="lbl above l-rubber">{labels.rubber}<small>({labels.seal})</small></span>
+    <span class="lbl below l-pin">{labels.pin}</span>
+    <span class="lbl above l-body">{labels.body}</span>
+  </div>
+</div>
+
+<style>
+  /* Everything is measured in millimetres of the real connector: --u is one millimetre on screen.
+     --x is a part's left edge once assembled; --d is how far it sits from there at the current step. */
+  .view { position: absolute; inset: 0; container-type: size; overflow: hidden; --z: 1; --cx: -80; }
+  .world {
+    --u: calc(100vw / 190);
+    position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+    transform: scale(var(--z)) translateX(calc(var(--cx) * var(--u) * -1));
+    transition: transform 0.9s var(--ease);
+  }
+  @supports (width: 1cqw) { .world { --u: min(100cqw / 176, 100cqh / 48); } }
+  .p, .cable, .lbl, .other { position: absolute; transition: transform 0.9s var(--ease), opacity 0.4s; }
+  .p { left: calc(var(--x) * var(--u)); width: calc(var(--w) * var(--u)); height: auto; max-width: none; transform: translate(calc(var(--d, 0) * var(--u)), -50%); }
+  .pin { --x: -44; --w: 35; }
+  .rubber { --x: -50; --w: 13.6; }
+  .claw { --x: -56; --w: 14.7; }
+  .body { --x: -47; --w: 47; filter: drop-shadow(0 calc(var(--u) * 1.2) calc(var(--u) * 1.4) rgb(44 20 115 / 0.25)); }
+  .cap { --x: -56.3; --w: 18.8; }
+  .cable { top: 0; height: calc(var(--u) * 6); border-radius: calc(var(--u) * 3); background: linear-gradient(#3a3a40, #121216 45%, #050507); transform: translate(calc(var(--d, 0) * var(--u)), -50%); }
+  .cable.a { right: calc(41 * var(--u)); width: calc(var(--u) * 320); }
+  /* The second half arrives already assembled and mirrored. */
+  .other { --m: -16; left: 0; top: 0; transform: translateX(calc(var(--o, 0) * var(--u))); }
+  .body2 { --x: var(--m); --w: 40.9; }
+  .cap2 { --x: calc(var(--m) + 34.9); --w: 18.8; scale: -1 1; }
+  .cable.b { left: calc((var(--m) + 50) * var(--u)); width: calc(var(--u) * 320); }
+
+  /* Step 1: parts spread along the cable. Step 2: pin in, so the cable and everything on it moves along. Step 3: all home. Step 4: the halves join. */
+  [data-step='1'] { --z: 1; --cx: -80; }
+  [data-step='1'] :is(.pin, .cable.a) { --d: -46; }
+  [data-step='1'] .rubber { --d: -62; }
+  [data-step='1'] .claw { --d: -78; }
+  [data-step='1'] .cap { --d: -103.7; }
+  [data-step='2'] { --z: 1.37; --cx: -58; }
+  [data-step='2'] .rubber { --d: -16; }
+  [data-step='2'] .claw { --d: -32; }
+  [data-step='2'] .cap { --d: -57.7; }
+  [data-step='3'] { --z: 2.5; --cx: -28; }
+  [data-step='4'] { --z: 1.6; --cx: -9; }
+  .view:not([data-step='4']) .other { --o: 110; opacity: 0; }
+  [data-step='3'] .rubber { transition-delay: 0s; }
+  [data-step='3'] .claw { transition-delay: 0.12s; }
+  /* zooming in: ease in and out over the whole stagger, so the camera never runs ahead of the cap */
+  [data-step='3'] .world { transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+  [data-step='3'] .cap { transition-delay: 0.24s; }
+  [data-step='4'] .other { transition-duration: 0.6s, 0.3s; transition-timing-function: cubic-bezier(0.6, 0, 0.2, 1), ease; }
+
+  /* Part names, shown while the parts are spread out. */
+  .lbl {
+    --c: 0; left: calc((var(--c) + var(--k, 0)) * var(--u)); width: max-content; translate: -50% 0;
+    color: var(--indigo); font-weight: 600; font-size: 0.9375rem; line-height: 1.2; text-align: center;
+    transform: translateY(var(--t)); pointer-events: none;
+  }
+  .lbl small { display: block; font-size: 0.8125rem; font-weight: 500; }
+  .lbl::before { content: ''; position: absolute; left: 50%; width: 1.5px; height: 0.75rem; background: currentColor; }
+  .above { --t: calc(-100% - var(--u) * 12 - 0.9rem); }
+  .above::before { top: calc(100% + 0.15rem); }
+  .below { --t: calc(var(--u) * 12 + 0.9rem); }
+  .below::before { bottom: calc(100% + 0.15rem); }
+  .l-cap { --c: -150.6; }
+  .l-claw { --c: -126.6; }
+  .l-rubber { --c: -105.2; }
+  .l-pin { --c: -72.5; }
+  .l-body { --c: -23.5; }
+  .view:not([data-step='1']) .lbl { opacity: 0; }
+  [data-step='1'] .lbl { transition-delay: 0.25s; }  /* back at step 1, names appear once the camera has pulled back */
+
+  @media (min-width: 60rem) {
+    .lbl { font-size: 1.0625rem; }
+    .lbl small { font-size: 0.875rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .world, .p, .cable, .lbl, .other { transition: none !important; }
+  }
+</style>

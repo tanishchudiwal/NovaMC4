@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T19:13:55.441Z",
+  "title": "Design System: Kailas Impex",
+  "extensions": {
+    "colorMeta": {
+      "indigo": {
+        "role": "primary",
+        "displayName": "NOVA Indigo",
+        "canonical": "#2c1473",
+        "tonalRamp": [
+          "oklch(15% 0.074 285)",
+          "oklch(26% 0.128 285)",
+          "oklch(38% 0.148 285)",
+          "oklch(49% 0.148 285)",
+          "oklch(61% 0.148 285)",
+          "oklch(72% 0.118 285)",
+          "oklch(84% 0.068 285)",
+          "oklch(95% 0.021 285)"
+        ]
+      },
+      "indigo-deep": {
+        "role": "primary",
+        "displayName": "Deep Indigo",
+        "canonical": "#1d0b54",
+        "tonalRamp": [
+          "oklch(15% 0.060 284)",
+          "oklch(26% 0.104 284)",
+          "oklch(38% 0.120 284)",
+          "oklch(49% 0.120 284)",
+          "oklch(61% 0.120 284)",
+          "oklch(72% 0.096 284)",
+          "oklch(84% 0.055 284)",
+          "oklch(95% 0.017 284)"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Flyer Sky",
+        "canonical": "#c3d1f8",
+        "tonalRamp": [
+          "oklch(15% 0.028 270)",
+          "oklch(26% 0.049 270)",
+          "oklch(38% 0.056 270)",
+          "oklch(49% 0.056 270)",
+          "oklch(61% 0.056 270)",
+          "oklch(72% 0.045 270)",
+          "oklch(84% 0.026 270)",
+          "oklch(95% 0.008 270)"
+        ]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Pale Alert",
+        "canonical": "#ffd3cb",
+        "tonalRamp": [
+          "oklch(15% 0.025 30)",
+          "oklch(26% 0.044 30)",
+          "oklch(38% 0.051 30)",
+          "oklch(49% 0.051 30)",
+          "oklch(61% 0.051 30)",
+          "oklch(72% 0.041 30)",
+          "oklch(84% 0.023 30)",
+          "oklch(95% 0.007 30)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Indigo Ink",
+        "canonical": "#140a38",
+        "tonalRamp": [
+          "oklch(15% 0.042 286)",
+          "oklch(26% 0.073 286)",
+          "oklch(38% 0.084 286)",
+          "oklch(49% 0.084 286)",
+          "oklch(61% 0.084 286)",
+          "oklch(72% 0.067 286)",
+          "oklch(84% 0.038 286)",
+          "oklch(95% 0.012 286)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#eef2fe",
+        "tonalRamp": [
+          "oklch(15% 0.009 271)",
+          "oklch(26% 0.015 271)",
+          "oklch(38% 0.017 271)",
+          "oklch(49% 0.017 271)",
+          "oklch(61% 0.017 271)",
+          "oklch(72% 0.014 271)",
+          "oklch(84% 0.008 271)",
+          "oklch(95% 0.002 271)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page headline in Latin script."
+      },
+      "display-devanagari": {
+        "displayName": "Display, Devanagari",
+        "purpose": "The page headline in Hindi and Marathi."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Voltage names, in Latin characters in every language."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings in Latin script."
+      },
+      "headline-devanagari": {
+        "displayName": "Headline, Devanagari",
+        "purpose": "Section headings in Hindi and Marathi."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Assembly steps and the lab results heading."
+      },
+      "title-devanagari": {
+        "displayName": "Title, Devanagari",
+        "purpose": "The same headings in Hindi and Marathi."
+      },
+      "phone-number": {
+        "displayName": "Phone number",
+        "purpose": "Contact numbers in the footer."
+      },
+      "value": {
+        "displayName": "Value",
+        "purpose": "The answer in a specification row."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All pill buttons outside the phone action bar."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductory and step text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "General text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, choices and quiet links."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "The photo credit."
+      }
+    },
+    "shadows": [
+      {
+        "name": "product",
+        "value": "drop-shadow(-0.6rem 0.7rem 0.7rem rgb(44 20 115 / 0.3))",
+        "purpose": "A CSS filter on the whole connector. The only drop shadow in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Connector travel (0.9s) and button press (0.16s)."
+      },
+      {
+        "name": "click",
+        "value": "0.45s cubic-bezier(0.6, 0, 0.2, 1)",
+        "purpose": "The last assembly step, when the halves lock."
+      },
+      {
+        "name": "control",
+        "value": "0.16s",
+        "purpose": "Button and choice colour changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "small-phone-max",
+        "value": "22.5rem"
+      },
+      {
+        "name": "form-columns",
+        "value": "40rem"
+      },
+      {
+        "name": "desktop",
+        "value": "60rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "White Button",
+      "kind": "button",
+      "refersTo": "button-white",
+      "description": "The main action on an indigo panel.",
+      "html": "<div class=\"ds-panel\"><button class=\"ds-pill-white\">Send an enquiry</button></div>",
+      "css": ".ds-panel { padding: 1.5rem; background: var(--indigo); color: var(--white); font-family: var(--font-poppins, Poppins, sans-serif); } .ds-pill-white { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.75rem; padding: 0.5rem 2rem; border: 0; border-radius: 2rem; background: var(--white); color: var(--indigo); font-family: var(--font-poppins, Poppins, sans-serif); font-size: 1.1875rem; font-weight: 700; line-height: 1.2; text-align: center; cursor: pointer; transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s; } @media (hover: hover) { .ds-pill-white:hover { background: var(--sky); } } .ds-pill-white:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-pill-white { transition: none; } }"
+    },
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The main action on sky, mist or white.",
+      "html": "<button class=\"ds-pill-solid\">Ask for a price</button>",
+      "css": ".ds-pill-solid { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.75rem; padding: 0.5rem 2rem; border: 0; border-radius: 2rem; background: var(--indigo); color: var(--white); font-family: var(--font-poppins, Poppins, sans-serif); font-size: 1.1875rem; font-weight: 700; line-height: 1.2; text-align: center; cursor: pointer; transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s; } @media (hover: hover) { .ds-pill-solid:hover { background: var(--indigo-deep); } } .ds-pill-solid:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-pill-solid { transition: none; } }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "A secondary action on an indigo panel.",
+      "html": "<div class=\"ds-panel\"><button class=\"ds-pill-outline\">Copy message</button></div>",
+      "css": ".ds-panel { padding: 1.5rem; background: var(--indigo); color: var(--white); font-family: var(--font-poppins, Poppins, sans-serif); } .ds-pill-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.75rem; padding: 0.5rem 2rem; border: 0; border-radius: 2rem; background: none; color: var(--white); box-shadow: inset 0 0 0 2px currentColor; font-family: var(--font-poppins, Poppins, sans-serif); font-size: 1.1875rem; font-weight: 700; line-height: 1.2; text-align: center; cursor: pointer; transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s; } @media (hover: hover) { .ds-pill-outline:hover { background: var(--indigo-deep); } } .ds-pill-outline:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-pill-outline { transition: none; } } .ds-pill-outline:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }"
+    },
+    {
+      "name": "Choice Pills",
+      "kind": "input",
+      "refersTo": "choice",
+      "description": "Radio buttons for a short list of options.",
+      "html": "<div class=\"ds-panel ds-choices\"><label><input type=\"radio\" name=\"ds-use\" checked><span>Trade</span></label><label><input type=\"radio\" name=\"ds-use\"><span>Own use</span></label></div>",
+      "css": ".ds-panel { padding: 1.5rem; background: var(--indigo); color: var(--white); font-family: var(--font-poppins, Poppins, sans-serif); } .ds-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; } .ds-choices label { position: relative; cursor: pointer; } .ds-choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-choices span { display: grid; place-items: center; min-height: 3.5rem; padding: 0.25rem 0.5rem; border-radius: 1.75rem; background: var(--indigo-deep); font-weight: 600; line-height: 1.2; text-align: center; transition: background-color 0.16s, color 0.16s; } .ds-choices input:checked + span { background: var(--white); color: var(--indigo); } .ds-choices input:focus-visible + span { outline: 3px solid var(--white); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field with Error",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A labelled field on indigo, shown in its error state.",
+      "html": "<div class=\"ds-panel ds-field\"><label for=\"ds-name\">Your name</label><input id=\"ds-name\" aria-invalid=\"true\" aria-describedby=\"ds-name-error\"><p id=\"ds-name-error\">Enter your name so we know who is writing.</p></div>",
+      "css": ".ds-panel { padding: 1.5rem; background: var(--indigo); color: var(--white); font-family: var(--font-poppins, Poppins, sans-serif); } .ds-field label { display: block; margin-bottom: 0.5rem; font-weight: 600; } .ds-field input { box-sizing: border-box; width: 100%; height: 3.75rem; padding: 0 1.25rem; border: 0; border-radius: 1.25rem; background: var(--white); color: var(--ink); caret-color: var(--indigo); font-family: var(--font-poppins, Poppins, sans-serif); font-size: 1.1875rem; font-weight: 600; } .ds-field input:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; } .ds-field input[aria-invalid=\"true\"] { box-shadow: 0 0 0 3px var(--indigo), 0 0 0 6px var(--alert); } .ds-field p { margin: 0.5rem 0 0; color: var(--alert); font-weight: 600; }"
+    },
+    {
+      "name": "Language Links",
+      "kind": "nav",
+      "refersTo": "language-current",
+      "description": "Header links to the three languages.",
+      "html": "<nav class=\"ds-lang\" aria-label=\"Language\"><a href=\"#\" lang=\"mr\" aria-label=\"मराठी\">मरा</a><a href=\"#\" lang=\"hi\" aria-label=\"हिंदी\">हिं</a><a href=\"#\" lang=\"en\" aria-label=\"English\" aria-current=\"true\">EN</a></nav>",
+      "css": ".ds-lang { display: flex; font-family: var(--font-poppins, Poppins, sans-serif); } .ds-lang a { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; border-radius: 1.375rem; color: var(--ink); font-weight: 600; text-decoration: none; } .ds-lang a[aria-current] { background: var(--indigo); color: var(--white); } .ds-lang a:not([aria-current]):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }"
+    },
+    {
+      "name": "Phone Action Bar",
+      "kind": "nav",
+      "description": "Call, Find us and Enquire, fixed to the bottom on phones.",
+      "html": "<div class=\"ds-bar\"><a href=\"#\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 3h4l2 5-2.5 2a12 12 0 0 0 5.5 5.5l2-2.5 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z\"/></svg>Call</a><a href=\"#\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></svg>Find us</a><a class=\"ds-bar-main\" href=\"#\">Enquire</a></div>",
+      "css": ".ds-bar { display: grid; grid-template-columns: 1fr 1fr 1.3fr; align-items: center; gap: 0.25rem; padding: 0.4rem 0.5rem; background: var(--indigo); color: var(--white); font-family: var(--font-poppins, Poppins, sans-serif); } .ds-bar a { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 3.25rem; padding: 0 0.25rem; color: inherit; font-size: 1rem; font-weight: 600; line-height: 1.15; text-align: center; text-decoration: none; } .ds-bar a.ds-bar-main { border-radius: 2rem; background: var(--white); color: var(--indigo); font-weight: 700; transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s; } @media (hover: hover) { .ds-bar a.ds-bar-main:hover { background: var(--sky); } } .ds-bar a.ds-bar-main:active { transform: scale(0.97); } .ds-bar a:not(.ds-bar-main):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; } .ds-icon { width: 1.375rem; height: 1.375rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } @media (prefers-reduced-motion: reduce) { .ds-bar a.ds-bar-main { transition: none; } }"
+    },
+    {
+      "name": "Specification List",
+      "kind": "custom",
+      "description": "Ruled rows of product facts, without cards.",
+      "html": "<dl class=\"ds-spec\"><div><dt>Rated current</dt><dd>30 A</dd></div><div><dt>Cable size</dt><dd>2.5, 4 and 6 mm²</dd></div></dl>",
+      "css": ".ds-spec { margin: 0; padding: 0 1rem; background: var(--white); color: var(--ink); font-family: var(--font-poppins, Poppins, sans-serif); font-size: 1.0625rem; font-weight: 500; line-height: 1.55; } .ds-spec > div { padding: 0.9rem 0 1rem; border-top: 1.5px solid var(--sky); } .ds-spec dd { margin: 0; color: var(--indigo); font-size: clamp(1.25rem, 2.2vw, 1.625rem); font-weight: 600; line-height: 1.3; }"
+    },
+    {
+      "name": "Part Callout",
+      "kind": "custom",
+      "description": "A slanted line from a product part to its underlined label.",
+      "html": "<div class=\"ds-callout\"><b>Locking clips</b><svg viewBox=\"0 0 24 50\" aria-hidden=\"true\"><path d=\"M0 0L24 50\"/></svg></div>",
+      "css": ".ds-callout { display: flex; align-items: flex-start; color: var(--indigo); font-family: var(--font-poppins, Poppins, sans-serif); } .ds-callout b { padding-bottom: 0.4rem; border-bottom: 1.5px solid; font-size: 1.0625rem; font-weight: 600; line-height: 1.2; white-space: nowrap; } .ds-callout svg { width: 24px; height: 50px; margin-top: calc(1.675rem + 0.75px); overflow: visible; } .ds-callout path { fill: none; stroke: currentColor; stroke-width: 1.5; } @media (min-width: 60rem) { .ds-callout b { font-size: 1.25rem; } .ds-callout svg { margin-top: calc(1.9rem + 0.75px); } }"
+    },
+    {
+      "name": "Warning",
+      "kind": "custom",
+      "refersTo": "warning",
+      "description": "A safety instruction within the assembly steps.",
+      "html": "<p class=\"ds-warning\">Never disconnect it under load. The same warning is moulded into the connector.</p>",
+      "css": ".ds-warning { margin: 0; max-width: 34rem; padding: 1rem 1.25rem; border-radius: 1.25rem; background: var(--sky); color: var(--indigo); font-family: var(--font-poppins, Poppins, sans-serif); font-size: 1.125rem; font-weight: 600; line-height: 1.55; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Flagship Connector",
+    "overview": "One small black connector is treated like a flagship product. It is cut out of the owner's real photograph, shown very large, and lit against pale sky. Everything around it is quiet: one typeface, one indigo, and large flat panels.\n\nIndigo works in two ways. It is the ink for headings, values and callout lines, and it is the fill for whole panels that carry the actions. Pages alternate full-width sections of mist, white, sky and indigo. Facts sit in ruled lists on the section background, without cards around them.\n\nMotion belongs to the product. The connector separates, closes its caps and clicks shut because that explains how it works. Outside that, controls have only small press and colour responses.",
+    "keyCharacteristics": [
+      "Real product photography at large scale, with fine indigo callouts",
+      "Indigo as ink and as whole panels, on sky, mist and white",
+      "Poppins for Latin and Devanagari alike",
+      "Full-width panels with large rounded top corners",
+      "Pill buttons and generous touch heights",
+      "Flat interface; only the product casts a shadow"
+    ],
+    "rules": [
+      {
+        "name": "The Seal Ring Rule",
+        "body": "Red belongs only to the seal ring in the product photograph. It is never an interface colour. Form errors use Pale Alert.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Surfaces Rule",
+        "body": "On indigo, the main button is white. On sky, mist or white, it is solid indigo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Emblem Rule",
+        "body": "Gold stays inside the Kailas Impex emblem. It is not an accent colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Devanagari Room Rule",
+        "body": "Headings in Hindi and Marathi have no negative tracking and a 1.25 line height, so the marks above the headline are not squeezed. Tight tracking is for Latin letters and numerals only.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Use Poppins for every script and role. Make hierarchy with size and weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Product Shadow Rule",
+        "body": "Only the product casts a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do show the connector only with cut-outs from the owner's product photo.",
+      "Do keep the cable photo's credit beside it, including the note that it is representative, the author, the licence and the changes made.",
+      "Do keep the cable photo in its indigo duotone while it is in use.",
+      "Do set Hindi and Marathi headings with no negative tracking and a 1.25 line height.",
+      "Do check every layout in English, Hindi and Marathi.",
+      "Do use white buttons on indigo and solid indigo buttons on light surfaces.",
+      "Do keep every state of the connector available with reduced motion."
+    ],
+    "donts": [
+      "Don't ever use the flyer's connector picture.",
+      "Don't use red anywhere except the seal ring. Pale Alert (#ffd3cb) is for form errors only.",
+      "Don't add drop shadows to panels, buttons or fields.",
+      "Don't put specification rows inside cards.",
+      "Don't add a second typeface for Devanagari or for numbers."
+    ]
+  }
+}

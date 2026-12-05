@@ -1,0 +1,80 @@
+---
+import { getImage } from 'astro:assets';
+import clipHalf from '../images/clip-half.webp';
+import housingHalf from '../images/housing-half.webp';
+
+interface Props { alt: string; clips: string; ring: string; eager?: boolean }
+const { alt, clips, ring, eager = false } = Astro.props;
+const load = eager ? 'eager' : 'lazy';
+const priority = eager ? 'high' : undefined;
+// Phones get a 560 px copy; the picture is never drawn wider than about 60% of a phone screen.
+const set = async (i: ImageMetadata) => `${(await getImage({ src: i, width: 560, format: 'webp' })).src} 560w, ${i.src} ${i.width}w`;
+const clipSet = await set(clipHalf);
+const housingSet = await set(housingHalf);
+const sizes = '(max-width: 59.99rem) 60vw, 34vw';
+---
+
+<div class="view">
+  <div class="rig" role="img" aria-label={alt}>
+    <div class="turn">
+      <div class="half clip">
+        <div class="art">
+          <img class="cap" src={clipHalf.src} srcset={clipSet} sizes={sizes} width="945" height="332" alt="" loading={load} fetchpriority={priority} />
+          <img class="body" src={clipHalf.src} srcset={clipSet} sizes={sizes} width="945" height="332" alt="" loading={load} fetchpriority={priority} />
+        </div>
+      </div>
+      <div class="half housing">
+        <div class="art">
+          <img class="cap" src={housingHalf.src} srcset={housingSet} sizes={sizes} width="955" height="325" alt="" loading={load} fetchpriority={priority} />
+          <img class="body" src={housingHalf.src} srcset={housingSet} sizes={sizes} width="955" height="325" alt="" loading={load} fetchpriority={priority} />
+        </div>
+      </div>
+    </div>
+    <span class="tag tag-clips"><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L1 1" /></svg><b>{clips}</b></span>
+    <span class="tag tag-ring"><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L1 1" /></svg><b>{ring}</b></span>
+  </div>
+</div>
+
+<style>
+  /* --L is the length of one half; every other distance is a share of it, measured on the product picture. */
+  .view { position: absolute; inset: 0; container-type: size; }
+  .rig {
+    --a: -50deg; --L: min(60cqw, 52cqh); --gap: 0.1; --o: 50cqw;
+    position: absolute; left: var(--o); top: 50%; width: 0; height: 0;
+  }
+  /* One shadow for both halves, so a half never shades the other when they join. */
+  .turn { position: absolute; width: 0; height: 0; transform: rotate(var(--a)); filter: drop-shadow(-0.6rem 0.7rem 0.7rem rgb(44 20 115 / 0.3)); }
+  .half { position: absolute; width: var(--L); }
+  .clip { right: 0; top: calc(var(--L) * -0.1757); transform: translateX(calc(var(--L) * var(--gap) / -2)); }
+  .housing { left: 0; width: calc(var(--L) * 1.0106); top: calc(var(--L) * -0.172); transform: translateX(calc(var(--L) * var(--gap) / 2)); }
+  .art { position: relative; }
+  .art img { display: block; width: 100%; height: auto; }
+  .art .body { position: absolute; inset: 0; }
+  .clip .cap { clip-path: inset(0 61.8% 0 0); }
+  .clip .body { clip-path: inset(0 0 0 38%); }
+  .housing .cap { clip-path: inset(0 0 0 64.2%); }
+  .housing .body { clip-path: inset(0 35.6% 0 0); }
+
+  /* Callouts sit outside the rotated layer so text and rules stay crisp. --u and --v are the point on the clip half, from the centre, in --L. */
+  .tag {
+    --x: calc(var(--L) * (var(--u) * cos(var(--a)) - var(--v) * sin(var(--a))));
+    --y: calc(var(--L) * (var(--u) * sin(var(--a)) + var(--v) * cos(var(--a))));
+    position: absolute; width: 0; height: 0; transform: translate(var(--x), var(--y)); color: var(--indigo);
+  }
+  /* --dx and --dy: how far the slanted line travels from the part to its label. */
+  .tag-clips { --dx: 24px; --dy: 50px; --u: calc(-0.22 - var(--gap) / 2); --v: -0.1265; }
+  .tag-ring { --dx: 44px; --dy: 50px; --u: calc(-0.36 - var(--gap) / 2); --v: 0.084; }
+  .tag svg { position: absolute; width: var(--dx); height: var(--dy); overflow: visible; }
+  .tag-clips svg { right: 0; bottom: 0; }
+  .tag path { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .tag b { position: absolute; padding-bottom: 0.4rem; border-bottom: 1.5px solid; white-space: nowrap; font-weight: 600; font-size: 1.0625rem; line-height: 1.2; }
+  .tag-clips b { right: var(--dx); bottom: calc(var(--dy) - 1px); }
+  .tag-ring b { left: var(--dx); bottom: calc(var(--dy) * -1 - 1px); text-align: right; }
+
+  @media (max-width: 22.5rem) {
+    .tag b { font-size: 0.9375rem; }
+  }
+  @media (min-width: 60rem) {
+    .tag b { font-size: 1.25rem; }
+  }
+</style>
