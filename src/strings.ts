@@ -3,12 +3,13 @@ import { business } from './business.ts';
 const en = {
   title: 'NOVA MC4 solar connectors and down conductor',
   description:
-    'NOVA MC4 solar connectors, 1000 V and 1500 V DC, and aluminium down conductor. Direct from the factory in Ningbo, delivered across India.',
+    'NOVA MC4 solar connectors, 1000 V and 1500 V DC, and aluminium down conductor. Stocked directly from the factory in Ningbo.',
   skip: 'Skip to content',
   h1: 'MC4 solar connectors',
   slogan: 'Reliable connections for a brighter tomorrow.',
-  lead: '1000 V and 1500 V DC. Direct from the factory in Ningbo, delivered across India.',
-  also: 'Also: aluminium down conductor',
+  lead: '1000 V and 1500 V DC. Stocked directly from the factory in',
+  place: 'NINGBO',
+  also: 'Aluminium Earthing Wire',
   imageAlt: 'The two halves of a NOVA MC4 solar connector, about to join',
   clips: 'Locking clips',
   ring: 'Seal ring',
@@ -31,7 +32,6 @@ const en = {
   next: 'Next step',
   back: 'Back',
   again: 'See it again',
-  rangeTitle: 'Two voltages, three types',
   low: {
     name: '1000 V DC',
     rows: [
@@ -56,9 +56,9 @@ const en = {
     'Damp heat, corrosion and temperature change',
     'The cable grip holds against pulling and twisting',
   ],
-  testMeta: 'Report TLZJ25112678756, issued 2 December 2025.',
+  testMeta: 'Test report available on request.',
   certs: 'ISO 9001:2015 and ISO 14001:2015 certified. RoHS compliant.',
-  downTitle: 'Aluminium down conductor',
+  downTitle: 'Aluminium Earthing Wire (down conductor)',
   downText: 'It carries lightning current from the arrester down to the earth pit.',
   downAlt: 'Close view of aluminium strands inside black insulation',
   downRows: [
