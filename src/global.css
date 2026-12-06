@@ -133,7 +133,6 @@ dd { margin: 0; text-wrap: balance; color: var(--indigo); font-size: clamp(1.25r
 .down { background: var(--sky); }
 .down figure { padding: var(--pad) var(--pad) 0; }
 .down img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; border-radius: var(--round); }
-.down figcaption { padding-top: 0.75rem; font-size: 0.875rem; line-height: 1.5; }
 .down-text { display: grid; gap: 2rem; padding: 2.75rem var(--pad) var(--gap-y); }
 .down-text p { margin-top: 1rem; max-width: 34rem; font-size: 1.125rem; }
 .down dl > div { border-color: rgb(44 20 115 / 0.25); }

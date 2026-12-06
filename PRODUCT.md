@@ -58,7 +58,7 @@ NOVA, direct from the factory in Ningbo, backed by local stock and service. The 
 - `assets/WhatsApp Image 2026-12-05 at 12.02.42 AM.jpeg`: visiting card, source of both logos.
 - `assets/Test Report.pdf`: GTS Shanghai report TLZJ25112678756, 2 December 2025, EN 62852:2015+A1:2020, client Kailas Impex, rated 1000 V 30 A. A test report, not a certificate. Its IP clause says at least IP55.
 - The owner states they hold IP67, ISO 9001:2015, ISO 14001:2015 and RoHS documents. Copies are not in the project. For IP67 they also have a video of the test.
-- `src/images/aluminium-cable.webp`: representative photo by Togabi, CC BY-SA 4.0. The credit must stay beside it. Replace with the owner's own cable photo when available.
+- `src/images/aluminium-cable.webp`: the owner's earthing wire image (`assets/aluminium-downconductor.webp`), cropped to the coil. The owner confirmed it shows the wire they sell, so no credit line (6 December 2026).
 
 Do not invent ratings, certifications, client names, testimonials, stock levels, years in business, prices or dispatch times.
 

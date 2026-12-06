@@ -202,7 +202,6 @@ Exact sizes are in the frontmatter.
 - **Lead** (500): introductory and step text, at most 34rem wide. Opening and step text grow to 1.25rem on desktop.
 - **Body** (500): general text, at most 36rem wide where it runs as a paragraph.
 - **Label** (600): form labels, choices and quiet links. Callouts use this weight too, at 1.25rem on desktop.
-- **Caption** (500): the photo credit.
 
 Headings wrap in balanced lines; paragraphs avoid stray last words.
 
@@ -297,8 +296,7 @@ NOVA is drawn in one colour that follows the text. It is the headline of the ope
 
 ### Do:
 - **Do** show the connector only with cut-outs from the owner's own photos.
-- **Do** keep the cable photo's credit beside it, including the note that it is representative, the author, the licence and the changes made.
-- **Do** keep the cable photo in its indigo duotone while it is in use.
+- **Do** show the earthing wire in its real green: buyers recognise the coil they have seen before.
 - **Do** lead with the NOVA logo; the product comes second.
 - **Do** use white buttons on indigo and solid indigo buttons on light surfaces.
 - **Do** keep every state of the assembly story available with reduced motion.

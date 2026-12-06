@@ -13,7 +13,7 @@ Mode: Persuade. One static page, English only, phone first. A NOVA brand site th
 - Products: NOVA MC4 connectors (1000 V and 1500 V DC) lead; aluminium down conductor is second.
 - Action: the enquiry form opens WhatsApp with the message written. Call and Find us stay in reach.
 - Proof: ratings, lab results for the 1000 V connector only, ISO and RoHS as text. No report PDF, no flyer connector picture (owner decisions).
-- Open: hours, prices, hosting and domain, the 1500 V connector's cable sizes and tests, an owner photo of the down conductor.
+- Open: hours, prices, hosting and domain, the 1500 V connector's cable sizes and tests.
 
 ## Direction contract
 
