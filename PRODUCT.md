@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Delegated: Astro, static output, no backend. Chosen because the site is mostly content in three languages, and Astro generates every language version from one set of templates and data files. No cart, accounts or payments are needed. Hosting and domain are undecided.
+Delegated: Astro, static output, no backend. Chosen because the site is mostly static content from one template and one data file. No cart, accounts or payments are needed. Hosting and domain are undecided.
 
 ## Users
 
@@ -19,11 +19,11 @@ Both are primary. Assumption, not yet confirmed: trade buyers are mostly solar i
 
 ## Product Purpose
 
-Kailas Impex imports MC4 connectors (the plug-in connectors that join solar panel cables) from China, sells them under the NOVA brand, and also sells aluminium down conductor for lightning protection. Base: Chhatrapati Sambhajinagar, Maharashtra. Delivery: across India. The website exists so a visitor can send a trade enquiry or find the business in person.
+This is a NOVA brand website. Kailas Impex sells NOVA MC4 connectors (the plug-in connectors that join solar panel cables), made in a factory in Ningbo, China, and also sells aluminium down conductor for lightning protection. Base: Chhatrapati Sambhajinagar, Maharashtra. Delivery: across India. The website exists so a visitor can send a trade enquiry or find the business in person.
 
 ## Positioning
 
-Direct importer: Kailas Impex brings the connectors in itself, and backs that with local stock and service.
+NOVA, direct from the factory in Ningbo, backed by local stock and service. The site sells the NOVA brand; it is not a site about MC4 in general (owner, 6 December 2026).
 
 ## Operating Context
 
@@ -34,8 +34,8 @@ Direct importer: Kailas Impex brings the connectors in itself, and backs that wi
 
 - Required: send a trade enquiry; find the business in person.
 - Not requested: cart, online payment, customer accounts, marketplace links.
-- Languages: English, Hindi and Marathi.
-- Connector, 1000 V DC: 30 A; cable 2.5 / 4.0 / 6.0 mm² (14-10 AWG); -40°C to +85°C; IP67; male and female pair, 2 way, 3 way.
+- Language: English only (Hindi and Marathi removed by the owner, 6 December 2026).
+- Connector, 1000 V DC: 30 A; cable 2.5 / 4.0 / 6.0 mm² (14-10 AWG, not shown on the site: owner request); -40°C to +85°C; IP67; male and female pair, 2 way, 3 way.
 - Connector, 1500 V DC: 30 to 60 A; male and female pair, 2 way, 3 way. Open: its cable sizes and test documents. Never apply the 1000 V test results to it.
 - Down conductor: aluminium (shown on the site as just "Aluminium": the buyers know that word, not "multistrand"), multistrand, 16 mm², 40 or 45 strands, PVC insulation.
 - Enquiries go to WhatsApp on Shraman's number, 9408681111 (owner decision).
@@ -67,5 +67,4 @@ Do not invent ratings, certifications, client names, testimonials, stock levels,
 1. A visitor on a phone can reach the business in one step from anywhere on the site.
 2. Trade and retail buyers both see quickly that they are in the right place.
 3. Specifications and proof come from real documents, or are left out.
-4. English, Hindi and Marathi readers get the same information and the same quality.
-5. Keep the site to the bare minimum the owner asks for.
+4. Keep the site to the bare minimum the owner asks for.

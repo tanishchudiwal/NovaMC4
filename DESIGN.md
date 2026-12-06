@@ -1,5 +1,5 @@
 ---
-name: Kailas Impex
+name: NOVA
 description: NOVA MC4 solar connectors, one real product shown large on pale sky with indigo panels
 colors:
   indigo: "#2c1473"
@@ -10,18 +10,17 @@ colors:
   mist: "#eef2fe"
   white: "#ffffff"
 typography:
-  display:
+  product-line:
     fontFamily: "Poppins, sans-serif"
-    fontSize: "clamp(2.8rem, 7.4vw, 6rem)"
+    fontSize: "1.75rem (2.5rem from 60rem)"
     fontWeight: 700
-    lineHeight: 1.04
-    letterSpacing: "-0.035em"
-  display-devanagari:
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
+  slogan:
     fontFamily: "Poppins, sans-serif"
-    fontSize: "clamp(2.6rem, 6.8vw, 5.5rem)"
-    fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "0"
+    fontSize: "1.0625rem (1.25rem from 60rem)"
+    fontWeight: 500
+    lineHeight: 1.35
   figure:
     fontFamily: "Poppins, sans-serif"
     fontSize: "clamp(2.6rem, 6vw, 5rem)"
@@ -34,24 +33,12 @@ typography:
     fontWeight: 700
     lineHeight: 1.04
     letterSpacing: "-0.03em"
-  headline-devanagari:
-    fontFamily: "Poppins, sans-serif"
-    fontSize: "clamp(2.1rem, 4.6vw, 3.75rem)"
-    fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "0"
   title:
     fontFamily: "Poppins, sans-serif"
     fontSize: "clamp(1.5rem, 2.6vw, 2.25rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.02em"
-  title-devanagari:
-    fontFamily: "Poppins, sans-serif"
-    fontSize: "clamp(1.5rem, 2.6vw, 2.25rem)"
-    fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "0"
   phone-number:
     fontFamily: "Poppins, sans-serif"
     fontSize: "clamp(2rem, 4.4vw, 3.25rem)"
@@ -141,10 +128,6 @@ components:
     rounded: "{rounded.field}"
     padding: "0 1.25rem"
     height: "3.75rem"
-  language-current:
-    backgroundColor: "{colors.indigo}"
-    textColor: "{colors.white}"
-    size: "2.75rem"
   warning:
     backgroundColor: "{colors.sky}"
     textColor: "{colors.indigo}"
@@ -152,7 +135,7 @@ components:
     padding: "1rem 1.25rem"
 ---
 
-# Design System: Kailas Impex
+# Design System: NOVA
 
 ## Overview
 
@@ -167,7 +150,7 @@ Motion belongs to the product. In the assembly story the parts slide together al
 **Key Characteristics:**
 - Real product photography at large scale, with fine indigo callouts
 - Indigo as ink and as whole panels, on sky, mist and white
-- Poppins for Latin and Devanagari alike
+- Poppins for every role
 - Full-width panels with large rounded top corners
 - Pill buttons and generous touch heights
 - Flat interface; only the product casts a shadow
@@ -205,13 +188,13 @@ Gradients are vertical and used twice: sky into mist at the opening (mist reache
 **Display Font:** Poppins (with sans-serif)
 **Body Font:** Poppins (with sans-serif)
 
-**Character:** One geometric family covers English, Hindi and Marathi, so all three carry the same voice. Only weights 500, 600 and 700 are loaded; body text starts at 500.
+**Character:** One geometric family carries every role. Only weights 500, 600 and 700 are loaded; body text starts at 500.
 
 ### Hierarchy
 Exact sizes are in the frontmatter.
 
-- **Display** (700): the page headline. Devanagari uses a slightly smaller size.
-- **Figure** (700): voltage names such as "1000 V DC". These stay in Latin characters in every language.
+- **Brand lockup** (the h1): the NOVA logo with its "Electrical Products" line, full width on phones and up to 34rem on desktop, is the biggest thing in the opening. Under it the flyer slogan "Reliable connections for a brighter tomorrow." (500, sentence case, so it doesn't compete with the logo's caps line), then "MC4 solar connectors" (700) as the product line.
+- **Figure** (700): voltage names such as "1000 V DC".
 - **Headline** (700): section headings.
 - **Title** (600): assembly steps and the lab results heading.
 - **Phone number** (700, tabular figures): contact numbers, split five and five.
@@ -224,9 +207,7 @@ Exact sizes are in the frontmatter.
 Headings wrap in balanced lines; paragraphs avoid stray last words.
 
 ### Named Rules
-**The Devanagari Room Rule.** Headings in Hindi and Marathi have no negative tracking and a 1.25 line height, so the marks above the headline are not squeezed. Tight tracking is for Latin letters and numerals only.
-
-**The One Family Rule.** Use Poppins for every script and role. Make hierarchy with size and weight.
+**The One Family Rule.** Use Poppins for every role. Make hierarchy with size and weight.
 
 ## Layout
 
@@ -240,7 +221,7 @@ The opening screen fills the visible height: heading at top left, product in the
 
 The connector is sized from its container, so it stays large on both tall and short screens. It lies at 50 degrees by default, 30 degrees when the space is wide and short, and 14 degrees in the desktop opening.
 
-Layouts must hold in all three languages. Buttons may wrap, and long addresses and report numbers may break.
+The site is English only. Buttons may wrap, and long addresses and report numbers may break.
 
 ## Elevation & Depth
 
@@ -285,7 +266,7 @@ Pill-shaped radio buttons with the native input kept over the full shape. Unsele
 - **Error:** a 3px Pale Alert ring separated by a 3px indigo gap, with a written correction below in Pale Alert. Focus moves to the first field that needs attention.
 
 ### Navigation
-- **Header:** NOVA logo and company name at left, three language links at right. The current language is a filled indigo circle (2.75rem).
+- **No header bar:** the page opens straight on the NOVA lockup. It is a NOVA brand site; Kailas Impex appears only with the address in the footer.
 - **Phone action bar:** Call, Find us and a white Enquire pill, fixed to the bottom while product sections scroll. It ends at the enquiry form.
 
 ### Specification List
@@ -310,7 +291,7 @@ The assembly story. Cut-outs of each part from the owner's photos (`assets/photo
 - **Reduced motion:** every state still appears, without travel.
 
 ### Logos
-NOVA is drawn in one colour that follows the text. It appears small in the header and spans the footer with its "Electrical Products" line. The gold Kailas Impex emblem sits with the postal address.
+NOVA is drawn in one colour that follows the text. It is the headline of the opening and spans the footer with its "Electrical Products" line. The gold Kailas Impex emblem sits with the postal address.
 
 ## Do's and Don'ts
 
@@ -318,8 +299,7 @@ NOVA is drawn in one colour that follows the text. It appears small in the heade
 - **Do** show the connector only with cut-outs from the owner's own photos.
 - **Do** keep the cable photo's credit beside it, including the note that it is representative, the author, the licence and the changes made.
 - **Do** keep the cable photo in its indigo duotone while it is in use.
-- **Do** set Hindi and Marathi headings with no negative tracking and a 1.25 line height.
-- **Do** check every layout in English, Hindi and Marathi.
+- **Do** lead with the NOVA logo; the product comes second.
 - **Do** use white buttons on indigo and solid indigo buttons on light surfaces.
 - **Do** keep every state of the assembly story available with reduced motion.
 
@@ -328,4 +308,4 @@ NOVA is drawn in one colour that follows the text. It appears small in the heade
 - **Don't** use red anywhere except the seal ring. Pale Alert (#ffd3cb) is for form errors only.
 - **Don't** add drop shadows to panels, buttons or fields.
 - **Don't** put specification rows inside cards.
-- **Don't** add a second typeface for Devanagari or for numbers.
+- **Don't** add a second typeface, including for numbers.

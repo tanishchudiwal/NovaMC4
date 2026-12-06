@@ -4,7 +4,6 @@
   --pad: clamp(1.125rem, 4vw, 4rem);
   --gap-y: clamp(4.5rem, 10vw, 8.5rem);
   --round: clamp(1.75rem, 4vw, 3rem);
-  --head: 4rem;
   accent-color: var(--indigo);
 }
 *, ::before, ::after { box-sizing: border-box; margin: 0; }
@@ -25,12 +24,8 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 small { font-size: 0.9375rem; }
 
 h1, h2, h3 { color: var(--indigo); text-wrap: balance; line-height: 1.04; }
-h1 { font-size: clamp(2.8rem, 7.4vw, 6rem); font-weight: 700; letter-spacing: -0.035em; }
 h2 { font-size: clamp(2.1rem, 4.6vw, 3.75rem); font-weight: 700; letter-spacing: -0.03em; }
 h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
-/* Devanagari needs room above the headline and must not be squeezed. */
-:is(h1, h2, h3):lang(hi), :is(h1, h2, h3):lang(mr) { letter-spacing: 0; line-height: 1.25; }
-h1:lang(hi), h1:lang(mr) { font-size: clamp(2.6rem, 6.8vw, 5.5rem); }
 
 .defs { position: absolute; }
 .icon { width: 1.375rem; height: 1.375rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
@@ -53,26 +48,30 @@ h1:lang(hi), h1:lang(mr) { font-size: clamp(2.6rem, 6.8vw, 5.5rem); }
   .quiet:hover, .link:hover, .contact li a:hover b { text-decoration: underline; text-underline-offset: 0.25em; }
 }
 
-/* Opening screen */
-.hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-top: var(--head); background: linear-gradient(var(--sky), var(--mist) 80%); }
-header { position: absolute; inset: 0 0 auto; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; height: var(--head); padding-inline: var(--pad) calc(var(--pad) - 0.35rem); }
-.brand { display: flex; align-items: center; gap: 0.7rem; min-height: 3rem; color: var(--indigo); font-weight: 700; font-size: 1rem; white-space: nowrap; }
-.brand svg { width: 5.375rem; }
-nav { display: flex; }
-nav a { display: grid; place-items: center; min-width: 3rem; height: 3rem; border-radius: 1.5rem; font-weight: 600; }
-nav a[aria-current] { background: var(--indigo); color: var(--white); }
-h1 { padding: 0.5rem var(--pad) 0; }
+/* Opening screen: the NOVA logo is the headline, the product line sits under it. */
+.hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-top: max(1.5rem, env(safe-area-inset-top)); background: linear-gradient(var(--sky), var(--mist) 80%); }
+.lockup { display: grid; justify-items: start; padding-inline: var(--pad); line-height: 1.35; }
+.lockup svg { width: min(100%, 34rem); height: auto; margin-bottom: 0.875rem; }
+.slogan { font-size: 1.0625rem; font-weight: 500; }
+.product { margin-top: 0.75rem; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
 .show { position: relative; flex: 1; min-height: 13rem; }
-.show .view .rig { --o: 53cqw; --L: min(51cqw, 44cqh); }
+.show .view .rig { --o: 53cqw; --L: min(47cqw, 40cqh); }
 /* Short phones: lay the connector flatter so it still fills the width. */
 @container (min-aspect-ratio: 11 / 10) {
-  .show .view .rig { --a: -30deg; --L: min(39cqw, 58cqh); --o: 50cqw; }
+  .show .view .rig { --a: -30deg; --L: min(33cqw, 50cqh); --o: 50cqw; }
 }
 @media (max-width: 59.99rem) {
   .show .view .tag-clips { --dx: 6px; }
   .show .tag b { min-width: max-content; }
   .show .tag-clips b { width: calc(var(--o) + var(--x) - var(--dx) - var(--pad)); }
   .show .tag-ring b { width: calc(100cqw - var(--o) - var(--x) - var(--dx) - var(--pad)); }
+}
+/* Short phones (360x640): tighten the lockup so the enquiry pill, Call and Find us stay on the first screen. */
+@media (max-width: 59.99rem) and (max-height: 42rem) {
+  .hero { padding-top: max(1rem, env(safe-area-inset-top)); }
+  .lockup svg { margin-bottom: 0.625rem; }
+  .product { margin-top: 0.5rem; }
+  .show { min-height: 10rem; }
 }
 .sheet { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; padding: 1rem var(--pad) max(0.1rem, env(safe-area-inset-bottom)); background: var(--indigo); color: var(--white); border-radius: var(--round) var(--round) 0 0; }
 .sheet p { grid-column: 1 / -1; margin-bottom: 0.5rem; font-size: 1.125rem; line-height: 1.4; }
@@ -177,11 +176,6 @@ address .pill { align-self: start; margin-top: 1.5rem; }
 .sign { padding: 0 var(--pad) 2rem; color: var(--indigo); }
 .sign svg { width: 100%; }
 
-@media (max-width: 22.5rem) {
-  .brand { gap: 0.5rem; font-size: 0.8125rem; }
-  .brand svg { width: 4.25rem; }
-}
-
 @media (min-width: 40rem) {
   .three { grid-template-columns: repeat(3, 1fr); }
   form { grid-template-columns: 1fr 1fr; }
@@ -189,11 +183,11 @@ address .pill { align-self: start; margin-top: 1.5rem; }
 }
 
 @media (min-width: 60rem) {
-  :root { --head: 5.5rem; }
-  .brand { font-size: 1.1875rem; gap: 1rem; }
-  .brand svg { width: 7.5rem; }
-  .show .view .rig { --a: -14deg; --L: min(32cqw, 85cqh); --o: 50cqw; }
-  .show .view .tag-ring { --dx: 60px; --dy: 115px; }
+  .hero { padding-top: 2.5rem; }
+  .slogan { font-size: 1.25rem; }
+  .product { font-size: 2.5rem; }
+  .show .view .rig { --a: -14deg; --L: min(27cqw, 72cqh); --o: 50cqw; }
+  .show .view .tag-ring { --dx: 60px; --dy: min(115px, 30cqh); }
   .sheet { grid-template-columns: 1fr auto auto auto; align-items: center; gap: 1rem 2rem; padding-block: 1.75rem; }
   .sheet p { grid-column: auto; margin: 0; max-width: 34rem; font-size: 1.25rem; }
   .sheet .pill { grid-column: auto; padding-inline: 2.75rem; }
@@ -221,6 +215,6 @@ address .pill { align-self: start; margin-top: 1.5rem; }
 
 /* Older Android browsers (Chrome before 111, UC Browser) lack container units or cos()/sin(): size the hero by the screen and drop its callouts. */
 @supports not (width: calc(1cqw * cos(0deg))) {
-  .show .view .rig { --L: min(58vw, 30vh); --o: 50%; }
+  .show .view .rig { --L: min(48vw, 25vh); --o: 50%; }
   .show .tag { display: none; }
 }

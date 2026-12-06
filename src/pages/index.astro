@@ -7,30 +7,21 @@ import Logo from '../components/Logo.astro';
 import cable from '../images/aluminium-cable.webp';
 import emblem from '../images/kailas-emblem.svg?url';
 import { business, mapUrl, tel } from '../business.ts';
-import { path, strings, type Lang } from '../strings.ts';
+import { t } from '../strings.ts';
 
-export function getStaticPaths() {
-  return (Object.keys(strings) as Lang[]).map((lang) => ({
-    params: { lang: lang === 'en' ? undefined : lang },
-    props: { lang },
-  }));
-}
-
-const { lang } = Astro.props;
-const t = strings[lang];
 const phone = tel(business.people[0].phone);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
     <meta name="theme-color" content="#c3d1f8" />
-    <link rel="icon" href={`${path("en")}favicon.svg`} type="image/svg+xml" />
-    <Font cssVariable="--font-poppins" preload={[{ subset: 'latin', weight: 700 }, ...(lang === 'en' ? [] : [{ subset: 'devanagari', weight: 700 }])]} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} type="image/svg+xml" />
+    <Font cssVariable="--font-poppins" preload={[{ subset: 'latin', weight: 700 }]} />
   </head>
   <body>
     <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -42,18 +33,13 @@ const phone = tel(business.people[0].phone);
     </svg>
     <a class="skip" href="#main">{t.skip}</a>
 
-    <header>
-      <a class="brand" href={path(lang)}><Logo /><span>{business.name}</span></a>
-      <nav aria-label={t.languages}>
-        {(Object.keys(strings) as Lang[]).map((l) => (
-          <a href={path(l)} lang={l} hreflang={l} aria-label={strings[l].label} aria-current={l === lang ? 'true' : undefined}>{strings[l].short}</a>
-        ))}
-      </nav>
-    </header>
-
     <main id="main">
       <div class="hero">
-        <h1>{t.h1}</h1>
+        <h1 class="lockup">
+          <Logo tagline />
+          <span class="slogan">{t.slogan}</span>
+          <span class="product">{t.h1}</span>
+        </h1>
         <div class="show"><Connector alt={t.imageAlt} clips={t.clips} ring={t.ring} eager /></div>
         <div class="sheet">
           <p>{t.lead} <a class="link" href="#down-conductor">{t.also}</a></p>

@@ -13,7 +13,7 @@ export default defineConfig({
       cssVariable: '--font-poppins',
       weights: [500, 600, 700],
       styles: ['normal'],
-      subsets: ['latin', 'devanagari'],
+      subsets: ['latin'],
       fallbacks: ['sans-serif'],
     },
   ],
