@@ -61,6 +61,7 @@ const en = {
   downTitle: 'Aluminium Earthing Wire (down conductor)',
   downText: 'It carries lightning current from the arrester down to the earth pit.',
   downAlt: 'A coil of green insulated aluminium earthing wire, with the bare strands showing at the end',
+  perks: ['High Flexibility', 'Easy Bending', 'Smooth Surface', 'Tangle Free'],
   downRows: [
     ['Conductor', 'Aluminium'],
     ['Size', '16 mm²'],

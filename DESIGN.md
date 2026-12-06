@@ -271,6 +271,9 @@ Pill-shaped radio buttons with the native input kept over the full shape. Unsele
 ### Specification List
 Each row has a hairline above, a body-size name, and a larger indigo value below. There is no table grid or card. Hairlines are sky on white and translucent indigo on sky.
 
+### Wire features
+Under the earthing wire photo: High Flexibility, Easy Bending, Smooth Surface, Tangle Free (owner-confirmed claims, after the owner's advert). One row of four on every phone (78 px each at 360), each a 3.5rem circle (4.5rem on desktop) with a drawn line icon and a two-line label. Flexibility matters most, so it comes first in a solid indigo circle and its wave flexes once (1.1s, SMIL, so it runs on old Android browsers) when it comes fully into view; with reduced motion it stays still. The others are 2px indigo rings.
+
 ### Warning
 A sky box on mist with indigo 600-weight text. It relies on words and contrast, not an alarm colour.
 

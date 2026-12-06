@@ -135,6 +135,13 @@ dd { margin: 0; text-wrap: balance; color: var(--indigo); font-size: clamp(1.25r
 .down { background: var(--sky); }
 .down figure { padding: var(--pad) var(--pad) 0; }
 .down img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; border-radius: var(--round); }
+/* Wire features: one row of four on every phone; flexibility leads, filled. */
+.perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; margin-top: 1.5rem; text-align: center; }
+.perks li { display: grid; justify-items: center; align-content: start; gap: 0.625rem; color: var(--indigo); font-size: 0.875rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.perks span { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--indigo); }
+.perks li:first-child span { background: var(--indigo); color: var(--white); }
+.perks .flex { stroke-width: 2.5; }
+.perks svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .down-text { display: grid; gap: 2rem; padding: 2.75rem var(--pad) var(--gap-y); }
 .down-text p { margin-top: 1rem; max-width: 34rem; font-size: 1.125rem; }
 .down dl > div { border-color: rgb(44 20 115 / 0.25); }
@@ -207,6 +214,10 @@ address .pill { align-self: start; margin-top: 1.5rem; }
   .tested { grid-template-columns: 1fr 1.15fr; gap: 6rem; }
   .down { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 6rem; padding: var(--gap-y) var(--pad); padding-bottom: calc(var(--gap-y) + var(--round)); }
   .down figure, .down-text { padding: 0; }
+  .perks { gap: 1rem; margin-top: 2rem; }
+  .perks li { font-size: 1.0625rem; }
+  .perks span { width: 4.5rem; height: 4.5rem; }
+  .perks svg { width: 2.5rem; height: 2.5rem; }
   .bar { display: none; }
   .enquiry { position: relative; grid-template-columns: 1fr 1.15fr; gap: 6rem; margin-top: calc(var(--round) * -1); border-radius: var(--round) var(--round) 0 0; }
   .enquiry > div { position: sticky; top: 4rem; align-self: start; }
