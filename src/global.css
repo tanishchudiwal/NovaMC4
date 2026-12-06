@@ -71,7 +71,9 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
   .hero { padding-top: max(1rem, env(safe-area-inset-top)); }
   .lockup svg { margin-bottom: 0.625rem; }
   .product { margin-top: 0.5rem; }
-  .show { min-height: 10rem; }
+  .show { min-height: 9.5rem; }
+  .sheet .intro { margin-bottom: 0.625rem; }
+  .sheet .also { margin-top: 0.5rem; }
 }
 .sheet { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; padding: 1rem var(--pad) max(0.1rem, env(safe-area-inset-bottom)); background: var(--indigo); color: var(--white); border-radius: var(--round) var(--round) 0 0; }
 .sheet .intro { grid-column: 1 / -1; margin-bottom: 0.875rem; }
