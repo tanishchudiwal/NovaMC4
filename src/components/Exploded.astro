@@ -14,6 +14,7 @@ const img = (i: ImageMetadata, cls: string) => ({ src: i.src, width: i.width, he
 <div class="view" data-step="1" role="img" aria-label={alt}>
   <div class="world">
     <i class="cable a"></i>
+    <i class="wire"></i>
     <img {...img(pin, 'pin')} />
     <img {...img(rubber, 'rubber')} />
     <img {...img(claw, 'claw')} />
@@ -43,7 +44,7 @@ const img = (i: ImageMetadata, cls: string) => ({ src: i.src, width: i.width, he
     transition: transform 0.9s var(--ease);
   }
   @supports (width: 1cqw) { .world { --u: min(100cqw / 176, 100cqh / 48); } }
-  .p, .cable, .lbl, .other { position: absolute; transition: transform 0.9s var(--ease), opacity 0.4s; }
+  .p, .cable, .wire, .lbl, .other { position: absolute; transition: transform 0.9s var(--ease), opacity 0.4s; }
   .p { left: calc(var(--x) * var(--u)); width: calc(var(--w) * var(--u)); height: auto; max-width: none; transform: translate(calc(var(--d, 0) * var(--u)), -50%); }
   .pin { --x: -37; --w: 35; }  /* hollow pin sits right inside, its mouth 2 mm behind the barrel mouth */
   .rubber { --x: -50; --w: 13.6; }
@@ -51,25 +52,40 @@ const img = (i: ImageMetadata, cls: string) => ({ src: i.src, width: i.width, he
   .body { --x: -47; --w: 47; filter: drop-shadow(0 calc(var(--u) * 1.2) calc(var(--u) * 1.4) rgb(44 20 115 / 0.25)); }
   .cap { --x: -56.3; --w: 18.8; }
   .cable { top: 0; height: calc(var(--u) * 6); border-radius: calc(var(--u) * 3); background: linear-gradient(#3a3a40, #121216 45%, #050507); transform: translate(calc(var(--d, 0) * var(--u)), -50%); }
-  .cable.a { right: calc(34 * var(--u)); width: calc(var(--u) * 320); }
+  .cable.a { right: calc(37 * var(--u)); width: calc(var(--u) * 320); }
+  /* Bare copper, shorter than the pin's crimp end, so the crimp hides it. */
+  .wire { left: calc(-37 * var(--u)); top: 0; width: calc(var(--u) * 6); height: calc(var(--u) * 3.4); border-radius: 0 calc(var(--u) * 1) calc(var(--u) * 1) 0; background: repeating-linear-gradient(100deg, transparent 0 1px, rgb(70 30 0 / 0.18) 1px 2px), linear-gradient(#f3c9a0, #c07a42 50%, #7a4521); transform: translate(calc(var(--d, 0) * var(--u)), -50%); }
   /* The second half arrives already assembled and mirrored. */
   .other { --m: -16; left: 0; top: 0; transform: translateX(calc(var(--o, 0) * var(--u))); }
   .body2 { --x: var(--m); --w: 40.9; }
   .cap2 { --x: calc(var(--m) + 34.9); --w: 18.8; scale: -1 1; }
   .cable.b { left: calc((var(--m) + 50) * var(--u)); width: calc(var(--u) * 320); }
 
-  /* Step 1: parts spread along the cable, pin crimped on. Step 2: claw and rubber sit in the cap nut, the pin clicks into the body. Step 3: nut tightened, all home. Step 4: the halves join. */
-  [data-step='1'] { --z: 1; --cx: -80; }
-  [data-step='1'] :is(.pin, .cable.a) { --d: -53; }
-  [data-step='1'] .rubber { --d: -62; }
-  [data-step='1'] .claw { --d: -78; }
-  [data-step='1'] .cap { --d: -103.7; }
-  [data-step='2'] { --z: 1.37; --cx: -58; }
-  [data-step='2'] :is(.rubber, .claw, .cap) { --d: -30; }
-  [data-step='3'] { --z: 2.5; --cx: -28; }
-  [data-step='4'] { --z: 1.6; --cx: -9; }
-  .view:not([data-step='4']) .other { --o: 110; opacity: 0; }
-  [data-step='4'] .other { transition-duration: 0.6s, 0.3s; transition-timing-function: cubic-bezier(0.6, 0, 0.2, 1), ease; }
+  /* 1 strip, 2 crimp, 3 cap nut (claw and rubber inside it) onto the cable, 4 pin clicks into the body, 5 nut tightened, 6 the other half arrives, 7 the halves join. */
+  [data-step='1'] { --z: 1; --cx: -82; }
+  [data-step='1'] :is(.cable.a, .wire) { --d: -60; }
+  [data-step='1'] .pin { --d: -50; }
+  [data-step='1'] .rubber { --d: -68; }
+  [data-step='1'] .claw { --d: -82.3; }
+  [data-step='1'] .cap { --d: -106.3; }
+  [data-step='2'] { --z: 2.4; --cx: -84; }
+  [data-step='2'] :is(.cable.a, .wire, .pin) { --d: -60; }
+  [data-step='2'] .rubber { --d: -68; }
+  [data-step='2'] .claw { --d: -82.3; }
+  [data-step='2'] .cap { --d: -106.3; }
+  [data-step='3'] { --z: 1.4; --cx: -80; }
+  [data-step='3'] :is(.cable.a, .wire, .pin) { --d: -60; }
+  [data-step='3'] :is(.rubber, .claw, .cap) { --d: -64; }
+  [data-step='4'] { --z: 1.37; --cx: -58; }
+  [data-step='4'] :is(.rubber, .claw, .cap) { --d: -30; }
+  [data-step='5'] { --z: 2.5; --cx: -28; }
+  [data-step='6'] { --z: 1.3; --cx: 2; }
+  [data-step='6'] .other { --o: 26; }
+  [data-step='7'] { --z: 1.6; --cx: -9; }
+  .view:not([data-step='6'], [data-step='7']) .other { --o: 110; opacity: 0; }
+  /* zooming in: ease in and out, so the camera keeps pace with the cap nut */
+  [data-step='5'] .world { transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+  [data-step='7'] .other { transition-duration: 0.6s, 0.3s; transition-timing-function: cubic-bezier(0.6, 0, 0.2, 1), ease; }
 
   /* Part names, shown while the parts are spread out. */
   .lbl {
@@ -83,10 +99,10 @@ const img = (i: ImageMetadata, cls: string) => ({ src: i.src, width: i.width, he
   .above::before { top: calc(100% + 0.15rem); }
   .below { --t: calc(var(--u) * 12 + 0.9rem); }
   .below::before { bottom: calc(100% + 0.15rem); }
-  .l-cap { --c: -150.6; }
-  .l-claw { --c: -126.6; }
-  .l-rubber { --c: -105.2; }
-  .l-pin { --c: -72.5; }
+  .l-cap { --c: -153.2; }
+  .l-claw { --c: -131; }
+  .l-rubber { --c: -111.2; }
+  .l-pin { --c: -69.5; }
   .l-body { --c: -23.5; }
   .view:not([data-step='1']) .lbl { opacity: 0; }
   [data-step='1'] .lbl { transition-delay: 0.25s; }  /* back at step 1, names appear once the camera has pulled back */
@@ -96,6 +112,6 @@ const img = (i: ImageMetadata, cls: string) => ({ src: i.src, width: i.width, he
     .lbl small { font-size: 0.875rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .world, .p, .cable, .lbl, .other { transition: none !important; }
+    .world, .p, .cable, .wire, .lbl, .other { transition: none !important; }
   }
 </style>

@@ -90,10 +90,10 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
 .stage { position: relative; display: block; width: 100%; height: min(60vw, 46vh); height: min(60vw, 46svh); margin-top: 0.5rem; padding: 0; border: 0; background: none; cursor: pointer; }
 .stage:focus-visible { outline-offset: -3px; }
 .guide { padding: 0 var(--pad); }
-/* Four numbered steps: filled up to the current one, which also carries a sky ring. */
-.pick { display: flex; justify-content: space-between; max-width: 22rem; background: linear-gradient(var(--sky), var(--sky)) center / calc(100% - 3rem) 2px no-repeat; }
+/* Seven numbered steps: filled up to the current one, which also carries a sky ring. */
+.pick { display: flex; justify-content: space-between; max-width: 26rem; background: linear-gradient(var(--sky), var(--sky)) center / calc(100% - 3rem) 2px no-repeat; }
 .pick button {
-  width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: var(--mist); color: var(--indigo); box-shadow: inset 0 0 0 2px var(--indigo);
+  width: 2.625rem; height: 2.625rem; border: 0; border-radius: 50%; background: var(--mist); color: var(--indigo); box-shadow: inset 0 0 0 2px var(--indigo);
   font: 700 1.125rem/1 var(--font-poppins); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 .pick button.done { background: var(--indigo); color: var(--white); }
@@ -210,6 +210,7 @@ address .pill { align-self: start; margin-top: 1.5rem; }
   .stage { grid-area: 1 / 1 / 3 / 2; height: min(42rem, 72vh); margin: 0; }
   .guide { grid-area: 2 / 2; margin-top: 2rem; padding: 0; }
   .steps p { font-size: 1.25rem; }
+  .pick button { width: 3rem; height: 3rem; }
   .voltages { grid-template-columns: 1.25fr 1fr; gap: 6rem; }
   .tested { grid-template-columns: 1fr 1.15fr; gap: 6rem; }
   .down { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 6rem; padding: var(--gap-y) var(--pad); padding-bottom: calc(var(--gap-y) + var(--round)); }
