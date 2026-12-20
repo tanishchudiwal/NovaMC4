@@ -251,14 +251,15 @@ Large, plain and easy to hit.
 - **White:** the main action on indigo. Hover turns sky.
 - **Solid:** the main action on light surfaces. Hover turns deep indigo.
 - **Outline:** a secondary action on indigo, with a 2px inset white line. Hover fills with deep indigo.
-- **Press:** shrinks to 97% over 0.16s. Hover colour changes also take 0.16s and apply only where hover exists.
+- **Press:** shrinks to 97% over 0.16s. The same press applies to everything tappable: step numbers, Back, choices, the phone action bar, Call and Find us; phone-number rows in the footer shrink to 98.5% because they are full width. Hover colour changes also take 0.16s and apply only where hover exists.
+- **Next step:** on hover its arrow moves 3px forward (computers only).
 - **Quiet links:** Call and Find us use an outline icon and a 600-weight label without a fill, beside the main button.
 
 ### Focus
 A 3px outline with a 3px offset, in a colour that stands out from the surface behind the control. Choices and fields on indigo use white.
 
 ### Choices
-Pill-shaped radio buttons with the native input kept over the full shape. Unselected choices are deep indigo with white text; the selected one is white with indigo text.
+Pill-shaped radio buttons with the native input kept over the full shape. Unselected choices are deep indigo with white text; the selected one is white with indigo text. When "Ask for a price" picks the product, that choice pulses once (to 105% with a 5px sky ring, 0.6s) as it comes fully into view, so the buyer sees it was chosen for them.
 
 ### Fields
 - **Style:** borderless white boxes on indigo, 3.75rem tall, with a visible label above and any hint below.
@@ -267,6 +268,9 @@ Pill-shaped radio buttons with the native input kept over the full shape. Unsele
 ### Navigation
 - **No header bar:** the page opens on the NOVA lockup, with two product tabs under it, MC4 Solar Connector and Aluminium Down Conductor: equal indigo outline pills (2px ring, 600 weight, at least 44px tall) that scroll to the 1000 V / 1500 V specs and to the wire section. They line up with the logo's left edge, scroll away with the page, and neither is ever shown as selected. It is a NOVA brand site; Kailas Impex appears only with the address in the footer.
 - **Phone action bar:** Call, Find us and a white Enquire pill, fixed to the bottom while product sections scroll. It ends at the enquiry form.
+
+### Common questions
+Between the wire section and the enquiry form, on mist. Questions are 600-weight indigo rows between sky hairlines, with a plus that turns into a cross when open; only one is open at a time. Answers open smoothly where the browser supports animating to auto height, and snap open elsewhere. Facts only from the owner or from the page.
 
 ### Specification List
 Each row has a hairline above, a body-size name, and a larger indigo value below. There is no table grid or card. Hairlines are sky on white and translucent indigo on sky.
@@ -278,7 +282,7 @@ Under the earthing wire photo: High Flexibility, Easy Bending, Smooth Surface, T
 A sky box on mist with indigo 600-weight text. It relies on words and contrast, not an alarm colour.
 
 ### Connector
-The opening picture. Two halves from the owner's product photo share one rotated axis and stay still.
+The opening picture. Two halves from the owner's product photo share one rotated axis. On first load they slide in from further apart and settle at the resting gap (0.7s, soft stop), then the callouts fade in; with reduced motion they are simply there.
 
 - **Callouts:** a slanted 1.5px indigo line runs from the part to an underlined label. Labels remain horizontal and sit outside the rotated product.
 - **Older browsers:** without container units or cos()/sin(), the picture is sized from the screen and the callouts are hidden.

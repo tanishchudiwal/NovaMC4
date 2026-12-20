@@ -1,9 +1,10 @@
 import { business } from './business.ts';
 
 const en = {
-  title: 'NOVA MC4 solar connectors and down conductor',
+  title: 'MC4 solar connectors in Chhatrapati Sambhajinagar | NOVA',
   description:
-    'NOVA MC4 solar connectors, 1000 V and 1500 V DC, and aluminium down conductor. Stocked directly from the factory in Ningbo.',
+    'NOVA MC4 solar connectors, 1000 V and 1500 V DC, and aluminium down conductor. Kailas Impex, Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Trade and small orders.',
+  shareAlt: 'NOVA MC4 solar connector, Chhatrapati Sambhajinagar',
   skip: 'Skip to content',
   h1: 'MC4 solar connectors',
   slogan: 'Reliable connections for a brighter tomorrow.',
@@ -71,6 +72,17 @@ const en = {
     ['Size', '16 mm²'],
     ['Strands', '40 or 45'],
     ['Insulation', 'PVC'],
+  ],
+  // An answer still marked [OWNER: ...] is hidden on the page until the owner fills it in.
+  faqTitle: 'Common questions',
+  faq: [
+    { q: 'Which one do I need, 1000 V or 1500 V?', a: 'Pick a connector rated at or above the highest DC voltage of your panel string. Most rooftop systems on homes and shops stay under 1000 V. Not sure? Tell us about your system and we will tell you.' },
+    { q: 'Which cable fits the 1000 V connector?', a: 'Solar cable of 2.5, 4 or 6 mm².' },
+    { q: 'Is it waterproof?', a: 'Yes. It is IP67 once the two halves are joined and the cap nuts are tight: no dust gets in, and it survives a short time under water.' },
+    { q: 'Is there a minimum order?', a: 'Trade orders and small quantities are both welcome. Tell us how much you need and we will give you a price.' },
+    { q: 'Do you deliver outside Chhatrapati Sambhajinagar?', a: '[OWNER: which areas you deliver to, and how many days it takes]' },
+    { q: 'How do I pay?', a: '[OWNER: UPI, bank transfer or cash, and whether you give a GST invoice]' },
+    { q: 'Can I see the test report?', a: 'Yes. Shanghai Global Testing Services tested the 1000 V connector to EN 62852. Ask us and we will send you the report.' },
   ],
   formTitle: 'Tell us what you need',
   formLead: 'Trade orders and small quantities are both welcome.',

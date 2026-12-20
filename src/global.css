@@ -46,6 +46,8 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
   .pill.solid:hover { background: var(--indigo-deep); }
   .pill.outline:hover { background: var(--indigo-deep); }
   .tabs a:hover { background: var(--white); }
+  .next .icon { transition: translate 0.2s var(--ease); }
+  .next:hover .icon { translate: 3px 0; }
   .quiet:hover, .link:hover, .contact li a:hover b { text-decoration: underline; text-underline-offset: 0.25em; }
 }
 
@@ -87,6 +89,10 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
 .sheet strong { font-weight: 700; letter-spacing: 0.02em; }
 .sheet > .pill { grid-column: 1 / -1; }
 .quiet { display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.5rem; font-weight: 600; }
+/* Everything tappable answers a press the way the pills do. */
+.quiet, .back, .bar a, .contact li a { transition: transform 0.16s var(--ease); }
+:is(.quiet, .back:enabled, .bar a, .pick button):active, .choices label:active span { transform: scale(0.97); }
+.contact li a:active { transform: scale(0.985); }
 
 /* Assembly */
 .how { padding-top: var(--gap-y); }
@@ -98,7 +104,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
 .pick { display: flex; justify-content: space-between; max-width: 26rem; background: linear-gradient(var(--sky), var(--sky)) center / calc(100% - 3rem) 2px no-repeat; }
 .pick button {
   width: 2.625rem; height: 2.625rem; border: 0; border-radius: 50%; background: var(--mist); color: var(--indigo); box-shadow: inset 0 0 0 2px var(--indigo);
-  font: 700 1.125rem/1 var(--font-poppins); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  font: 700 1.125rem/1 var(--font-poppins); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.16s var(--ease);
 }
 .pick button.done { background: var(--indigo); color: var(--white); }
 .pick button[aria-current] { box-shadow: inset 0 0 0 2px var(--indigo), 0 0 0 5px var(--sky); }
@@ -150,6 +156,19 @@ dd { margin: 0; text-wrap: balance; color: var(--indigo); font-size: clamp(1.25r
 .down-text p { margin-top: 1rem; max-width: 34rem; font-size: 1.125rem; }
 .down dl > div { border-color: rgb(44 20 115 / 0.25); }
 
+/* Common questions: one open at a time; it opens smoothly where the browser can animate to auto height. */
+.faq { padding: var(--gap-y) var(--pad); interpolate-size: allow-keywords; }
+.faq h2 { margin-bottom: 1.5rem; }
+.faq details { border-top: 1.5px solid var(--sky); }
+.faq details:last-child { border-bottom: 1.5px solid var(--sky); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; padding: 0.9rem 0; color: var(--indigo); font-size: 1.1875rem; font-weight: 600; line-height: 1.3; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .icon { transition: rotate 0.25s var(--ease); }
+.faq [open] summary .icon { rotate: 45deg; }
+.faq details p { padding-bottom: 1.25rem; max-width: 40rem; }
+.faq details::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s var(--ease), content-visibility 0.3s allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+
 /* Always-in-reach actions on phones */
 .bar { position: sticky; bottom: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr 1.3fr; align-items: center; gap: 0.25rem; padding: 0.4rem 0.5rem max(0.4rem, env(safe-area-inset-bottom)); background: var(--indigo); color: var(--white); }
 .bar a { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 3.25rem; padding: 0 0.25rem; font-size: 1rem; font-weight: 600; line-height: 1.15; text-align: center; }
@@ -165,7 +184,10 @@ legend, .field label { display: block; padding: 0; margin-bottom: 0.5rem; font-w
 .two { grid-template-columns: 1fr 1fr; }
 .choices label { position: relative; cursor: pointer; }
 .choices input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.choices span { display: grid; place-items: center; min-height: 3.5rem; padding: 0.25rem 0.5rem; border-radius: 1.75rem; background: var(--indigo-deep); font-weight: 600; text-align: center; line-height: 1.2; transition: background-color 0.16s, color 0.16s; }
+.choices span { display: grid; place-items: center; min-height: 3.5rem; padding: 0.25rem 0.5rem; border-radius: 1.75rem; background: var(--indigo-deep); font-weight: 600; text-align: center; line-height: 1.2; transition: background-color 0.16s, color 0.16s, transform 0.16s var(--ease); }
+/* Arrived from "Ask for a price": the chosen product pulses once. */
+.choices span.picked { animation: picked 0.6s var(--ease) 0.15s; }
+@keyframes picked { 40% { transform: scale(1.05); box-shadow: 0 0 0 5px var(--sky); } }
 .choices input:checked + span { background: var(--white); color: var(--indigo); }
 .choices input:focus-visible + span { outline: 3px solid var(--white); outline-offset: 3px; }
 .field input { width: 100%; height: 3.75rem; padding: 0 1.25rem; border: 0; border-radius: 1.25rem; background: var(--white); color: var(--ink); caret-color: var(--indigo); font-size: 1.1875rem; font-weight: 600; }
@@ -219,7 +241,10 @@ address .pill { align-self: start; margin-top: 1.5rem; }
   .pick button { width: 3rem; height: 3rem; }
   .voltages { grid-template-columns: 1.25fr 1fr; gap: 6rem; }
   .tested { grid-template-columns: 1fr 1.15fr; gap: 6rem; }
-  .down { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 6rem; padding: var(--gap-y) var(--pad); padding-bottom: calc(var(--gap-y) + var(--round)); }
+  .down { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 6rem; padding: var(--gap-y) var(--pad); }
+  .faq { display: grid; grid-template-columns: 1fr 1.15fr; gap: 6rem; padding-bottom: calc(var(--gap-y) + var(--round)); }
+  .faq h2 { margin: 0; }
+  .faq summary { font-size: 1.375rem; }
   .down figure, .down-text { padding: 0; }
   .perks { gap: 1rem; margin-top: 2rem; }
   .perks li { font-size: 1.0625rem; }
@@ -233,7 +258,8 @@ address .pill { align-self: start; margin-top: 1.5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pill, .tabs a { transition: none; }
+  .pill, .tabs a, .quiet, .back, .bar a, .contact li a, .pick button, .choices span, .faq summary .icon, .faq details::details-content { transition: none; }
+  .choices span.picked { animation: none; }
 }
 
 /* Older Android browsers (Chrome before 111, UC Browser) lack container units or cos()/sin(): size the hero by the screen and drop its callouts. */

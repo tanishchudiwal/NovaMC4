@@ -10,15 +10,52 @@ import { business, mapUrl, tel } from '../business.ts';
 import { t } from '../strings.ts';
 
 const phone = tel(business.people[0].phone);
+// Canonical, share card and structured data name the public address (site + base in astro.config.mjs).
+const home = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site).href;
+const share = new URL('og.jpg', home).href;
+// Questions still waiting for the owner's answer stay off the page.
+const faq = t.faq.filter(({ a }) => !a.includes('[OWNER'));
+const business_ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: business.name,
+  brand: { '@type': 'Brand', name: 'NOVA' },
+  url: home,
+  image: share,
+  email: business.email,
+  telephone: business.people.map((p) => `+91${p.phone}`),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address[0],
+    addressLocality: 'Chhatrapati Sambhajinagar',
+    addressRegion: 'Maharashtra',
+    postalCode: '431001',
+    addressCountry: 'IN',
+  },
+  makesOffer: [t.low.name, t.high.name].map((v) => `NOVA MC4 solar connector, ${v}`).concat(t.downTitle)
+    .map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name, brand: 'NOVA' } })),
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
+    <link rel="canonical" href={home} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={home} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.shareAlt} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(business_ld)} />
     <meta name="theme-color" content="#c3d1f8" />
     <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} type="image/svg+xml" />
     <Font cssVariable="--font-poppins" preload={[{ subset: 'latin', weight: 700 }]} />
@@ -27,6 +64,7 @@ const phone = tel(business.people[0].phone);
     <svg width="0" height="0" class="defs" aria-hidden="true">
       <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 2a12 12 0 0 0 5.5 5.5l2-2.5 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" /></symbol>
       <symbol id="i-tick" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.500L20 7" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
       <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z" /><circle cx="12" cy="9.500" r="2.500" /></symbol>
@@ -136,6 +174,17 @@ const phone = tel(business.people[0].phone);
           </div>
         </section>
 
+        <section class="faq" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">{t.faqTitle}</h2>
+          <div>
+            {faq.map(({ q, a }) => (
+              <details name="faq">
+                <summary>{q}<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
         <div class="bar">
           <a href={phone}><svg class="icon" aria-hidden="true"><use href="#i-tel" /></svg>{t.call}</a>
           <a href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>{t.find}</a>
@@ -254,9 +303,19 @@ const phone = tel(business.people[0].phone);
         seen.observe(flex.closest('span')!);
       }
 
+      // "Ask for a price" picks the product in the form; the chip pulses once when it scrolls into view, so the buyer sees it was chosen.
       document.querySelectorAll<HTMLElement>('[data-product]').forEach((link) =>
         link.addEventListener('click', () => {
-          document.querySelectorAll<HTMLInputElement>('input[name=product]')[Number(link.dataset.product)].checked = true;
+          const input = document.querySelectorAll<HTMLInputElement>('input[name=product]')[Number(link.dataset.product)];
+          input.checked = true;
+          const chip = input.nextElementSibling!;
+          chip.classList.remove('picked');
+          const seen = new IntersectionObserver(([e]) => {
+            if (!e.isIntersecting) return;
+            seen.disconnect();
+            chip.classList.add('picked');
+          }, { threshold: 1 });
+          seen.observe(chip);
         }),
       );
 

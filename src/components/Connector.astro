@@ -14,7 +14,7 @@ const housingSet = await set(housingHalf);
 const sizes = '(max-width: 59.99rem) 60vw, 34vw';
 ---
 
-<div class="view">
+<div class:list={['view', { intro: eager }]}>
   <div class="rig" role="img" aria-label={alt}>
     <div class="turn">
       <div class="half clip">
@@ -70,6 +70,15 @@ const sizes = '(max-width: 59.99rem) 60vw, 34vw';
   .tag b { position: absolute; padding-bottom: 0.4rem; border-bottom: 1.5px solid; white-space: nowrap; font-weight: 600; font-size: 1.0625rem; line-height: 1.2; }
   .tag-clips b { right: var(--dx); bottom: calc(var(--dy) - 1px); }
   .tag-ring b { left: var(--dx); bottom: calc(var(--dy) * -1 - 1px); text-align: right; }
+
+  /* On first load the halves slide in from further apart and settle at the resting gap; the callouts fade in once they stop. */
+  @property --gap { syntax: '<number>'; inherits: true; initial-value: 0.1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .intro .rig { animation: join 0.7s var(--ease) 0.1s backwards; }
+    .intro .tag { animation: callout 0.35s ease 0.7s backwards; }
+  }
+  @keyframes join { from { --gap: 0.45; } }
+  @keyframes callout { from { opacity: 0; } }
 
   @media (max-width: 22.5rem) {
     .tag b { font-size: 0.9375rem; }
