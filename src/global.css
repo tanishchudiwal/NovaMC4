@@ -51,8 +51,8 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
 
 /* Opening screen: the NOVA logo is the headline, the product line sits under it. */
 .hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-top: max(1.5rem, env(safe-area-inset-top)); background: linear-gradient(var(--sky), var(--mist) 80%); }
-/* Two product tabs above the logo: the same outline pill, one per product, side by side. */
-.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.5rem; padding-inline: var(--pad); }
+/* Two product tabs under the heading, left-aligned with the logo: the same outline pill, one per product, side by side. */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.25rem; padding-inline: var(--pad); }
 .tabs a { display: flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.375rem 0.75rem; border-radius: 2rem; box-shadow: inset 0 0 0 2px var(--indigo); color: var(--indigo); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; transition: transform 0.16s var(--ease), background-color 0.16s; }
 .tabs a:active { transform: scale(0.97); }
 .lockup { display: grid; justify-items: start; padding-inline: var(--pad); line-height: 1.35; }
@@ -78,7 +78,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
   .product { margin-top: 0.5rem; }
   .show { min-height: 8.5rem; }
   .sheet .intro { margin-bottom: 0.625rem; }
-  .tabs { margin-bottom: 1rem; }
+  .tabs { margin-block: 0.5rem; }
   .tabs a { min-height: 2.75rem; padding-block: 0.25rem; font-size: 0.875rem; }
 }
 .sheet { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; padding: 1rem var(--pad) max(0.1rem, env(safe-area-inset-bottom)); background: var(--indigo); color: var(--white); border-radius: var(--round) var(--round) 0 0; }
@@ -199,7 +199,7 @@ address .pill { align-self: start; margin-top: 1.5rem; }
 
 @media (min-width: 60rem) {
   .hero { padding-top: 2.5rem; }
-  .tabs { grid-template-columns: none; grid-auto-flow: column; justify-content: start; gap: 0.75rem; margin-bottom: 2.5rem; }
+  .tabs { grid-template-columns: none; grid-auto-flow: column; justify-content: start; gap: 0.75rem; margin-top: 2rem; }
   .tabs a { padding-inline: 1.5rem; font-size: 1.0625rem; }
   .slogan { font-size: 1.25rem; }
   .product { font-size: 2.5rem; }

@@ -216,7 +216,7 @@ Phone first. Sections run the full width, with a fluid side margin (`pad`) and a
 - **From 60rem:** sections split into two unequal columns with a 6rem gap. Pictures and the main specifications take the wider side (1.25fr to 1fr). Where text introduces a list or form, the right side is wider (1fr to 1.15fr). The phone action bar disappears.
 - **Up to 22.5rem:** the header logo, company name and callouts shrink.
 
-The opening screen fills the visible height: two product tabs, then heading at top left, product in the remaining space, indigo sheet at the bottom. The sheet stacks on a phone and becomes one row on desktop.
+The opening screen fills the visible height: heading at top left, two product tabs under it, product in the remaining space, indigo sheet at the bottom. The sheet stacks on a phone and becomes one row on desktop.
 
 The connector is sized from its container, so it stays large on both tall and short screens. It lies at 50 degrees by default, 30 degrees when the space is wide and short, and 14 degrees in the desktop opening.
 
@@ -265,7 +265,7 @@ Pill-shaped radio buttons with the native input kept over the full shape. Unsele
 - **Error:** a 3px Pale Alert ring separated by a 3px indigo gap, with a written correction below in Pale Alert. Focus moves to the first field that needs attention.
 
 ### Navigation
-- **No header bar:** the page opens on two product tabs, MC4 Solar Connector and Aluminium Down Conductor: equal indigo outline pills (2px ring, 600 weight, at least 44px tall) that scroll to the 1000 V / 1500 V specs and to the wire section. They scroll away with the page and neither is ever shown as selected. Then the NOVA lockup. It is a NOVA brand site; Kailas Impex appears only with the address in the footer.
+- **No header bar:** the page opens on the NOVA lockup, with two product tabs under it, MC4 Solar Connector and Aluminium Down Conductor: equal indigo outline pills (2px ring, 600 weight, at least 44px tall) that scroll to the 1000 V / 1500 V specs and to the wire section. They line up with the logo's left edge, scroll away with the page, and neither is ever shown as selected. It is a NOVA brand site; Kailas Impex appears only with the address in the footer.
 - **Phone action bar:** Call, Find us and a white Enquire pill, fixed to the bottom while product sections scroll. It ends at the enquiry form.
 
 ### Specification List

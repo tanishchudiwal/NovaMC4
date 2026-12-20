@@ -35,15 +35,15 @@ const phone = tel(business.people[0].phone);
 
     <main id="main">
       <div class="hero">
-        <nav class="tabs" aria-label={t.tabsLabel}>
-          <a href="#range">{t.tabs[0]}</a>
-          <a href="#down-conductor">{t.tabs[1]}</a>
-        </nav>
         <h1 class="lockup">
           <Logo tagline />
           <span class="slogan">{t.slogan}</span>
           <span class="product">{t.h1}</span>
         </h1>
+        <nav class="tabs" aria-label={t.tabsLabel}>
+          <a href="#range">{t.tabs[0]}</a>
+          <a href="#down-conductor">{t.tabs[1]}</a>
+        </nav>
         <div class="show"><Connector alt={t.imageAlt} clips={t.clips} ring={t.ring} eager /></div>
         <div class="sheet">
           <div class="intro">
