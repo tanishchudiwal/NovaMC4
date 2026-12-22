@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tanishchudiwal.github.io/NovaMC4/sitemap.xml
