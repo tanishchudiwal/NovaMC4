@@ -93,7 +93,7 @@ const img = (i: ImageMetadata, cls: string) => ({ src: i.src, width: i.width, he
     color: var(--indigo); font-weight: 600; font-size: 0.9375rem; line-height: 1.2; text-align: center;
     transform: translateY(var(--t)); pointer-events: none;
   }
-  .lbl small { display: block; font-size: 0.8125rem; font-weight: 500; }
+  .lbl small { display: block; font-size: 0.875rem; }
   .lbl::before { content: ''; position: absolute; left: 50%; width: 1.5px; height: 0.75rem; background: currentColor; }
   .above { --t: calc(-100% - var(--u) * 12 - 0.9rem); }
   .above::before { top: calc(100% + 0.15rem); }
@@ -109,7 +109,6 @@ const img = (i: ImageMetadata, cls: string) => ({ src: i.src, width: i.width, he
 
   @media (min-width: 60rem) {
     .lbl { font-size: 1.0625rem; }
-    .lbl small { font-size: 0.875rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .world, .p, .cable, .wire, .lbl, .other { transition: none !important; }

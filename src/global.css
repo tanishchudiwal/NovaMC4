@@ -1,5 +1,5 @@
 :root {
-  --indigo: #2c1473; --indigo-deep: #1d0b54; --ink: #140a38; --sky: #c3d1f8; --mist: #eef2fe; --white: #fff; --alert: #ffd3cb;
+  --indigo: #2c1473; --indigo-deep: #1d0b54; --sky: #c3d1f8; --mist: #eef2fe; --white: #fff; --alert: #ffd3cb;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --pad: clamp(1.125rem, 4vw, 4rem);
   --gap-y: clamp(4.5rem, 10vw, 8.5rem);
@@ -9,7 +9,7 @@
 *, ::before, ::after { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--indigo) var(--mist); }
 html, body { overflow-x: clip; }
-body { background: var(--mist); color: var(--ink); font: 500 1.0625rem/1.55 var(--font-poppins); -webkit-tap-highlight-color: transparent; }
+body { background: var(--mist); color: var(--indigo); font: 500 1.0625rem/1.55 var(--font-poppins); -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 p { text-wrap: pretty; }
 svg { display: block; }
@@ -21,7 +21,8 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 /* The ring contrasts with the panel around a control, not with the control's own text. */
 :focus-visible { outline: 3px solid var(--ring, var(--indigo)); outline-offset: 3px; }
 .sheet, .bar, .enquiry { --ring: var(--white); }
-small { font-size: 0.9375rem; }
+/* Anything under 16px is at least 600. */
+small, .hint { font-size: 0.9375rem; font-weight: 600; }
 
 h1, h2, h3 { color: var(--indigo); text-wrap: balance; line-height: 1.04; }
 h2 { font-size: clamp(2.1rem, 4.6vw, 3.75rem); font-weight: 700; letter-spacing: -0.03em; }
@@ -40,6 +41,8 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
 }
 .pill.solid { background: var(--indigo); color: var(--white); }
 .pill.outline { background: none; color: var(--white); box-shadow: inset 0 0 0 2px currentColor; }
+/* Button text stays on one line: shorten the words, never wrap them. */
+.pill, .tabs a, .quiet, .bar a, .back, .choices span { white-space: nowrap; }
 .pill:active { transform: scale(0.97); }
 @media (hover: hover) {
   .pill:hover { background: var(--sky); }
@@ -51,11 +54,12 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
   .quiet:hover, .link:hover, .contact li a:hover b { text-decoration: underline; text-underline-offset: 0.25em; }
 }
 
+/* Both sky gradients ease in and out (smoothstep stops); plain hex, because older Android browsers lack color-mix(). */
 /* Opening screen: the NOVA logo is the headline, the product line sits under it. */
-.hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-top: max(1.5rem, env(safe-area-inset-top)); background: linear-gradient(var(--sky), var(--mist) 80%); }
+.hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-top: max(1.5rem, env(safe-area-inset-top)); background: linear-gradient(var(--sky), #cad6f9 20%, #d9e2fb 40%, #e7edfd 60%, var(--mist) 80%); }
 /* Two product tabs under the heading, left-aligned with the logo: the same outline pill, one per product, side by side. */
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.25rem; padding-inline: var(--pad); }
-.tabs a { display: flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.375rem 0.75rem; border-radius: 2rem; box-shadow: inset 0 0 0 2px var(--indigo); color: var(--indigo); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; transition: transform 0.16s var(--ease), background-color 0.16s; }
+.tabs a { display: flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.375rem 0.5rem; border-radius: 2rem; box-shadow: inset 0 0 0 2px var(--indigo); color: var(--indigo); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; transition: transform 0.16s var(--ease), background-color 0.16s; }
 .tabs a:active { transform: scale(0.97); }
 .lockup { display: grid; justify-items: start; padding-inline: var(--pad); line-height: 1.35; }
 .lockup svg { width: min(100%, 34rem); height: auto; margin-bottom: 0.875rem; }
@@ -118,7 +122,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
 .how:not(.ready) :is(.pick, .go) { display: none; }
 .go { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
 .back { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 3rem; padding: 0 0.25rem; border: 0; background: none; color: var(--indigo); font: 600 1.0625rem/1.2 var(--font-poppins); cursor: pointer; }
-.back:disabled { opacity: 0.35; cursor: default; }
+.back:disabled { visibility: hidden; }
 .next { flex: 1; max-width: 17rem; }
 .guide .warning { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 1.25rem; background: var(--sky); color: var(--indigo); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
@@ -127,17 +131,17 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing:
 }
 
 /* Range and test results */
-dl > div { padding: 0.9rem 0 1rem; border-top: 1.5px solid var(--sky); }
+dl { display: grid; gap: 1.5rem; }
 dd { margin: 0; text-wrap: balance; color: var(--indigo); font-size: clamp(1.25rem, 2.2vw, 1.625rem); font-weight: 600; line-height: 1.3; }
 .range { padding: var(--gap-y) var(--pad); background: var(--white); border-radius: var(--round) var(--round) 0 0; }
 .voltages { display: grid; gap: 3.5rem; }
 .voltages h3 { margin-bottom: 1rem; font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
 .voltages .pill, .down-text .pill { justify-self: start; align-self: start; }
-.voltages .pill { margin-top: 1.25rem; }
-.voltages p { padding-top: 1rem; border-top: 1.5px solid var(--sky); font-size: 1.125rem; }
+.voltages .pill { margin-top: 2rem; }
+.voltages p { margin-top: 1.5rem; font-size: 1.125rem; }
 .tested { display: grid; gap: 1.5rem; margin-top: var(--gap-y); }
 .tested p { margin-top: 1rem; max-width: 36rem; overflow-wrap: anywhere; }
-.range .certs { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1.5px solid var(--sky); color: var(--indigo); font-size: 1.125rem; font-weight: 600; text-wrap: balance; }
+.range .certs { margin-top: 2.5rem; color: var(--indigo); font-size: 1.125rem; font-weight: 600; text-wrap: balance; }
 .tested li { display: flex; gap: 0.9rem; padding: 0.7rem 0; color: var(--indigo); font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
 .tested li .icon { margin-top: 0.1rem; stroke-width: 2.5; }
 
@@ -154,7 +158,6 @@ dd { margin: 0; text-wrap: balance; color: var(--indigo); font-size: clamp(1.25r
 .perks svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .down-text { display: grid; gap: 2rem; padding: 2.75rem var(--pad) var(--gap-y); }
 .down-text p { margin-top: 1rem; max-width: 34rem; font-size: 1.125rem; }
-.down dl > div { border-color: rgb(44 20 115 / 0.25); }
 
 /* Common questions: one open at a time; it opens smoothly where the browser can animate to auto height. */
 .faq { padding: var(--gap-y) var(--pad); interpolate-size: allow-keywords; }
@@ -190,23 +193,22 @@ legend, .field label { display: block; padding: 0; margin-bottom: 0.5rem; font-w
 @keyframes picked { 40% { transform: scale(1.05); box-shadow: 0 0 0 5px var(--sky); } }
 .choices input:checked + span { background: var(--white); color: var(--indigo); }
 .choices input:focus-visible + span { outline: 3px solid var(--white); outline-offset: 3px; }
-.field input { width: 100%; height: 3.75rem; padding: 0 1.25rem; border: 0; border-radius: 1.25rem; background: var(--white); color: var(--ink); caret-color: var(--indigo); font-size: 1.1875rem; font-weight: 600; }
+.field input { width: 100%; height: 3.75rem; padding: 0 1.25rem; border: 0; border-radius: 1.25rem; background: var(--white); color: var(--indigo); caret-color: var(--indigo); font-size: 1.1875rem; font-weight: 600; }
 .field input[aria-invalid='true'] { box-shadow: 0 0 0 3px var(--indigo), 0 0 0 6px var(--alert); }
 .field input[aria-invalid='true']:focus-visible { outline-offset: 6px; }
-.hint { margin-top: 0.5rem; font-size: 0.9375rem; }
-.error { margin-top: 0.5rem; color: var(--alert); font-weight: 600; }
+.hint { margin-top: 0.5rem; }
+.error { margin-top: 0.5rem; font-weight: 600; }
 .send .pill:not(.outline) { width: 100%; }
 .note, .sent > * { margin-top: 0.9rem; }
 
 /* Visit and call */
-footer { padding: var(--gap-y) 0 0; background: linear-gradient(var(--mist), var(--sky)); overflow: clip; }
+footer { padding: var(--gap-y) 0 0; background: linear-gradient(var(--mist), #e7edfd 25%, #d9e2fb 50%, #cad6f9 75%, var(--sky)); overflow: clip; }
 footer h2 { padding-inline: var(--pad); }
 .contact { display: grid; gap: 2.75rem; padding: 2rem var(--pad) var(--gap-y); }
 address { display: flex; flex-direction: column; font-style: normal; font-size: 1.25rem; line-height: 1.5; }
 address img { margin-bottom: 1rem; }
 address .pill { align-self: start; margin-top: 1.5rem; }
 .contact li a { display: block; padding: 0.9rem 0; }
-.contact li + li { border-top: 1.5px solid rgb(44 20 115 / 0.22); }
 .contact li span { display: block; }
 .contact li b { color: var(--indigo); font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .mail { font-size: 1.125rem; font-weight: 600; overflow-wrap: anywhere; }
@@ -214,18 +216,25 @@ address .pill { align-self: start; margin-top: 1.5rem; }
 .sign svg { width: 100%; }
 
 @media (min-width: 40rem) {
-  .three { grid-template-columns: repeat(3, 1fr); }
   form { grid-template-columns: 1fr 1fr; }
   fieldset, .wide, .send { grid-column: 1 / -1; }
 }
 
+/* Three product choices side by side only where each fits on one line. */
+@media (min-width: 40rem) and (max-width: 59.99rem), (min-width: 75rem) {
+  .three { grid-template-columns: repeat(3, 1fr); }
+}
+
 @media (min-width: 60rem) {
-  .hero { padding-top: 2.5rem; }
-  .tabs { grid-template-columns: none; grid-auto-flow: column; justify-content: start; gap: 0.75rem; margin-top: 2rem; }
+  /* Words on the left, the connector over the full height on the right, the sheet across the bottom. */
+  .hero { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) minmax(0, 1.25fr); padding-top: 2.5rem; }
+  .show { grid-area: 1 / 2 / 3 / 3; }
+  .sheet { grid-column: 1 / -1; }
+  .tabs { grid-template-columns: none; grid-auto-flow: column; place-content: start; gap: 0.75rem; margin-top: 2rem; }
   .tabs a { padding-inline: 1.5rem; font-size: 1.0625rem; }
   .slogan { font-size: 1.25rem; }
   .product { font-size: 2.5rem; }
-  .show .view .rig { --a: -14deg; --L: min(27cqw, 72cqh); --o: 50cqw; }
+  .show .view .rig { --a: -36deg; --L: min(54cqw, 60cqh); --o: 44cqw; }
   .show .view .tag-ring { --dx: 60px; --dy: min(115px, 30cqh); }
   .sheet { grid-template-columns: 1fr auto auto auto; align-items: center; gap: 1rem 2rem; padding-block: 1.75rem; }
   .sheet .intro { grid-column: auto; margin: 0; max-width: 34rem; }
@@ -233,9 +242,9 @@ address .pill { align-self: start; margin-top: 1.5rem; }
   .sheet > .pill { grid-column: auto; padding-inline: 2.75rem; }
   .how { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto 1fr; align-items: start; column-gap: 3rem; padding-right: var(--pad); }
   /* the cable runs on past the picture: let it fade out instead of stopping at a hard edge beside the text */
-  .stage .view { mask-image: linear-gradient(to right, transparent, #000 7%, #000 90%, transparent); }
+  .stage .view { mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.16) 1%, rgb(0 0 0 / 0.5) 2%, rgb(0 0 0 / 0.84) 3%, #000 4%, #000 90%, rgb(0 0 0 / 0.84) 92.5%, rgb(0 0 0 / 0.5) 95%, rgb(0 0 0 / 0.16) 97.5%, transparent); }
   .how > h2 { grid-area: 1 / 2; padding: 0; }
-  .stage { grid-area: 1 / 1 / 3 / 2; height: min(42rem, 72vh); margin: 0; }
+  .stage { grid-area: 1 / 1 / 3 / 2; height: min(42rem, 72vh); height: min(42rem, 72svh); margin: 0; }
   .guide { grid-area: 2 / 2; margin-top: 2rem; padding: 0; }
   .steps p { font-size: 1.25rem; }
   .pick button { width: 3rem; height: 3rem; }
@@ -254,6 +263,11 @@ address .pill { align-self: start; margin-top: 1.5rem; }
   .enquiry { position: relative; grid-template-columns: 1fr 1.15fr; gap: 6rem; margin-top: calc(var(--round) * -1); border-radius: var(--round) var(--round) 0 0; }
   .enquiry > div { position: sticky; top: 4rem; align-self: start; }
   .contact { grid-template-columns: 1fr 1.15fr; gap: 6rem; padding-top: 3.5rem; }
+}
+
+/* Narrow desktops: keep the connector clear of the product buttons. */
+@media (min-width: 60rem) and (max-width: 69.99rem) {
+  .show .view .rig { --L: min(47cqw, 60cqh); --o: 49cqw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
